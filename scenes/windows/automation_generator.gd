@@ -120,7 +120,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				
 				min_label.text = "Minimum Value:"
 				max_label.text = "Maxium Value:"
-				amount_label.text = "Point Count:"
+				amount_label.text = "Random Count:"
 				smoothness_label.text = "Smoothness:"
 				
 				min_slider.min_value = min_y
@@ -137,7 +137,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				max_slider.init_value = max_y
 				max_slider.value_changed.connect(_on_range_max_changed)
 				
-				amount_slider.min_value = 1
+				amount_slider.min_value = 2
 				amount_slider.max_value = 100
 				amount_slider.exponential = true
 				amount_slider.step_amount = 1.0
@@ -359,7 +359,7 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 						new_automation_points.append(Vector2(selection_end, generated_y))
 					else:
 						new_automation_points.append(Vector2(generated_x, generated_y))
-				current_step += step + (smoothing_offset / cycle_count)
+				current_step += step + (smoothing_offset / (cycle_count -1))
 		6: #chaos
 			var x = rng.randf_range(-10, 10)
 			var y = rng.randf_range(-15, 15)

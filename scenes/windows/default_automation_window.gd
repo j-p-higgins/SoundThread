@@ -139,6 +139,8 @@ func _on_generate_automation() -> void:
 		automation_editor.selection_start = null
 		automation_editor.selection_end = null
 	
+	automation_editor.clean_up_duplicate_values()
+	
 	#grab the focus back to the automation editor so added automation can be deleted if wanted
 	automation_editor.grab_focus()
 	
