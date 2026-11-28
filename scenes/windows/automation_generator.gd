@@ -342,17 +342,24 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 				new_automation_points.append(Vector2(selection_end, generated_y))
 		5: #noise
 			var step = (selection_end - selection_start) / cycle_count
+			var smoothing_offset = (step * abs(random_smoothness * -1))
 			var current_step = selection_start
 			for i in range(cycle_count):
 				var generated_y = generate_noise()
 				var generated_x = current_step
-				current_step += step
-				new_automation_points.append(Vector2(generated_x, generated_y))
-				if i == (cycle_count - 1):
-					generated_x = selection_end
+				if random_smoothness < 1:
+					new_automation_points.append(Vector2(generated_x, generated_y))
+					if i == (cycle_count - 1):
+						generated_x = selection_end
+					else:
+						generated_x += abs(step - smoothing_offset - minimum_point_spacing)
+					new_automation_points.append(Vector2(generated_x, generated_y))
 				else:
-					generated_x = current_step - minimum_point_spacing
-				new_automation_points.append(Vector2(generated_x, generated_y))
+					if i == (cycle_count - 1):
+						new_automation_points.append(Vector2(selection_end, generated_y))
+					else:
+						new_automation_points.append(Vector2(generated_x, generated_y))
+				current_step += step + (smoothing_offset / cycle_count)
 		6: #chaos
 			var x = rng.randf_range(-10, 10)
 			var y = rng.randf_range(-15, 15)
