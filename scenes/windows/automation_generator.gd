@@ -15,6 +15,7 @@ var range_min
 var range_max
 var pulse_width = 50.0
 var chaos_speed = 10
+var random_smoothness = 0
 
 @onready var ui_container = $GeneratorCustomUI
 @onready var generate_button = $GenerateAutomation
@@ -30,7 +31,7 @@ func init() -> void:
 func _on_generator_type_item_selected(index: int) -> void:
 			
 	match index:
-		0, 1, 2, 3, 4:
+		0, 1, 2, 3, 4: #sine triangle square saw ramp
 			if selected_generator not in [0, 1, 2, 3, 4]:
 				for child in ui_container.get_children():
 					child.queue_free()
@@ -103,12 +104,56 @@ func _on_generator_type_item_selected(index: int) -> void:
 			else:
 				for child in ui_container.get_children():
 					child.show()
-		5:
+		5: #random
 			if selected_generator != 5:
 				for child in ui_container.get_children():
 					child.queue_free()
-			
-		6:
+					
+				var min_label = Label.new()
+				var min_slider = value_slider.instantiate()
+				var max_label = Label.new()
+				var max_slider = value_slider.instantiate()
+				var amount_label = Label.new()
+				var amount_slider = value_slider.instantiate()
+				var smoothness_label = Label.new()
+				var smoothness_slider = value_slider.instantiate()
+				
+				min_label.text = "Minimum Value:"
+				max_label.text = "Maxium Value:"
+				amount_label.text = "Point Count:"
+				smoothness_label.text = "Smoothness:"
+				
+				min_slider.min_value = min_y
+				min_slider.max_value = max_y
+				min_slider.exponential = exponential
+				min_slider.step_amount = step_amount
+				min_slider.init_value = min_y
+				min_slider.value_changed.connect(_on_range_min_changed)
+				
+				max_slider.min_value = min_y
+				max_slider.max_value = max_y
+				max_slider.exponential = exponential
+				max_slider.step_amount = step_amount
+				max_slider.init_value = max_y
+				max_slider.value_changed.connect(_on_range_max_changed)
+				
+				amount_slider.min_value = 1
+				amount_slider.max_value = 100
+				amount_slider.exponential = true
+				amount_slider.step_amount = 1.0
+				amount_slider.init_value = 10.0
+				amount_slider.value_changed.connect(_on_cycle_count_changed)
+				
+				smoothness_slider.min_value = 0
+				smoothness_slider.max_value = 1
+				smoothness_slider.exponential = false
+				smoothness_slider.step_amount = 0.01
+				smoothness_slider.init_value = 0
+				smoothness_slider.value_changed.connect(_on_random_smoothness_changed)
+				
+				for ui_element in [min_label, min_slider, max_label, max_slider, amount_label, amount_slider, smoothness_label, smoothness_slider]:
+					ui_container.add_child(ui_element)
+		6: #chaos
 			if selected_generator != 6:
 				for child in ui_container.get_children():
 					child.queue_free()
@@ -147,7 +192,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				for ui_element in [min_label, min_slider, max_label, max_slider, rate_label, rate_slider]:
 					ui_container.add_child(ui_element)
 					
-		7:
+		7: #drunk walk
 			if selected_generator != 7:
 				for child in ui_container.get_children():
 					child.queue_free()
@@ -158,6 +203,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 
 func _on_cycle_count_changed(value: float) -> void:
 	cycle_count = value
+
 	
 func _on_starting_phase_changed(value: float) -> void:
 	starting_phase = value
@@ -174,6 +220,8 @@ func _on_pw_changed(value: float) -> void:
 func _on_chaos_speed_changed(value: float) -> void:
 	chaos_speed = value
 
+func _on_random_smoothness_changed(value: float) -> void:
+	random_smoothness = value
 
 
 func _on_generate_automation_pressed() -> void:
@@ -293,7 +341,18 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 				var generated_y = normalised_generation_to_value(final_point_normalised_phase)
 				new_automation_points.append(Vector2(selection_end, generated_y))
 		5: #noise
-			generate_noise(current_automation_points, selection_start, selection_end)
+			var step = (selection_end - selection_start) / cycle_count
+			var current_step = selection_start
+			for i in range(cycle_count):
+				var generated_y = generate_noise()
+				var generated_x = current_step
+				current_step += step
+				new_automation_points.append(Vector2(generated_x, generated_y))
+				if i == (cycle_count - 1):
+					generated_x = selection_end
+				else:
+					generated_x = current_step - minimum_point_spacing
+				new_automation_points.append(Vector2(generated_x, generated_y))
 		6: #chaos
 			var x = rng.randf_range(-10, 10)
 			var y = rng.randf_range(-15, 15)
@@ -311,10 +370,6 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 				var generated_y = normalised_generation_to_value(normalised_y)
 				var generated_x = selection_start + (point_spacing * i)
 				new_automation_points.append(Vector2(generated_x, generated_y))
-				
-				
-				
-				
 				
 		7: #drunk walk
 			generate_drunk_walk(current_automation_points, selection_start, selection_end)
@@ -337,9 +392,10 @@ func generate_square(current_automation_points: Array, selection_start: float, s
 	return
 
 	
-func generate_noise(current_automation_points: Array, selection_start: float, selection_end: float) -> float:
-	var my_random_number = rng.randf_range(min_y, max_y)
-	return my_random_number
+func generate_noise() -> float:
+	var rnd = rng.randf_range(0, 1)
+	var value = normalised_generation_to_value(rnd)
+	return value
 	
 func generate_chaos(x: float, y: float, z: float) -> Array:
 	for i in range(chaos_speed):
