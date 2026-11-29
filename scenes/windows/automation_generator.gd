@@ -20,6 +20,9 @@ var drunk_step_size = 5.0
 
 @onready var ui_container = $GeneratorCustomUI
 @onready var generate_button = $GenerateAutomation
+@onready var function_container = $FunctionContainer
+@onready var function_editor = $FunctionContainer/FunctionEditor
+@onready var function_error_label = $FunctionErrorLabel
 
 var value_slider = preload("res://scenes/Nodes/simpleslider.tscn")
 var rng = RandomNumberGenerator.new()
@@ -31,6 +34,10 @@ func init() -> void:
 
 func _on_generator_type_item_selected(index: int) -> void:
 			
+	if index != 8:
+		function_container.hide()
+		function_error_label.hide()
+		
 	match index:
 		0, 1, 2, 3, 4: #sine triangle square saw ramp
 			if selected_generator not in [0, 1, 2, 3, 4]:
@@ -235,14 +242,45 @@ func _on_generator_type_item_selected(index: int) -> void:
 				
 				step_size_slider.min_value = 1
 				step_size_slider.max_value = 99
-				step_size_slider.exponential = false
+				step_size_slider.exponential = true
 				step_size_slider.step_amount = 0.01
 				step_size_slider.init_value = 5.0
 				step_size_slider.value_changed.connect(_on_step_size_changed)
 				
 				for ui_element in [min_label, min_slider, max_label, max_slider, step_count_label, step_count_slider, step_size_label, step_size_slider]:
 					ui_container.add_child(ui_element)
+		8: #function
+			if selected_generator != 8:
+				for child in ui_container.get_children():
+					child.queue_free()
+					
+			var min_label = Label.new()
+			var min_slider = value_slider.instantiate()
+			var max_label = Label.new()
+			var max_slider = value_slider.instantiate()
 			
+			min_label.text = "Minimum Value:"
+			max_label.text = "Maxium Value:"
+			
+			min_slider.min_value = min_y
+			min_slider.max_value = max_y
+			min_slider.exponential = exponential
+			min_slider.step_amount = step_amount
+			min_slider.init_value = min_y
+			min_slider.value_changed.connect(_on_range_min_changed)
+			
+			max_slider.min_value = min_y
+			max_slider.max_value = max_y
+			max_slider.exponential = exponential
+			max_slider.step_amount = step_amount
+			max_slider.init_value = max_y
+			max_slider.value_changed.connect(_on_range_max_changed)
+			
+			
+			for ui_element in [min_label, min_slider, max_label, max_slider]:
+				ui_container.add_child(ui_element)
+			
+			function_container.show()
 	selected_generator = index
 
 func _on_cycle_count_changed(value: float) -> void:
@@ -450,7 +488,41 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 				else:
 					new_automation_points.append(Vector2(current_step, value))
 				
+		8: #function generator
+			function_error_label.hide()
+			var expression = Expression.new()
 			
+			var function_to_evaluate = function_editor.text
+			
+			var uses_x_value = false
+			if "x" in function_to_evaluate:
+				uses_x_value = true
+				
+			var error
+			if uses_x_value:
+				error = expression.parse(function_to_evaluate, ["x"])
+			else:
+				error = expression.parse(function_to_evaluate)
+			if error != OK:
+				function_error_label.show()
+			else:
+				var number_of_points_to_generate = ((selection_end - selection_start) / point_spacing) + 1
+				for i in range(number_of_points_to_generate):
+					var generated_y
+					if uses_x_value:
+						var x = i / number_of_points_to_generate
+						generated_y = expression.execute([x])
+					else:
+						generated_y = expression.execute()
+					if generated_y is bool:
+						generated_y = float(generated_y)
+					if expression.has_execute_failed() or generated_y is not float or generated_y == INF:
+						function_error_label.show()
+						break
+					generated_y = clamp(normalised_generation_to_value(generated_y), min_y, max_y)
+					var new_x = selection_start + (point_spacing * i)
+					new_automation_points.append(Vector2(new_x, generated_y))
+
 	
 	return new_automation_points
 func generate_sine(step: float) -> float:

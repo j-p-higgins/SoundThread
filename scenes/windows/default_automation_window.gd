@@ -122,11 +122,17 @@ func _on_generate_automation() -> void:
 	selection_end = clamp(selection_end, 0, 100)
 	automation_editor.selection_start = selection_start
 	automation_editor.selection_end = selection_end
+	
+	var new_automation_points = automation_generator.generate_automation(selection_start, selection_end, 1 / automation_editor.zoom_factor)
+	if new_automation_points.size() < 2:
+		#generation failed, keep any old values
+		return
+	
 	automation_editor.select_points_in_drag_range()
 	automation_editor.delete_selected_points(false, true)
 	
 	
-	var new_automation_points = automation_generator.generate_automation(selection_start, selection_end, 1 / automation_editor.zoom_factor)
+	
 	
 	automation_editor.automation_points.append_array(new_automation_points)
 	
