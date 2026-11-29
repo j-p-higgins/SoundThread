@@ -1,15 +1,19 @@
 extends Window
 
+const minimum_point_spacing = 0.1
+
 var min_x = 0.0 #min max values currently filled with arbitrary values, will be assigned when window is actually made
 var max_x = 100.0
 var min_y: float
 var max_y: float
 var exponential: bool
+var step_amount: float
 var slider_value: float
 var automation_values
 
 @onready var tab_container = $TabContainer
 @onready var automation_editor = $"TabContainer/Visual Editor/PanelContainer/AutomationEditor"
+@onready var automation_generator = $"TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"
 @onready var text_editor = $"TabContainer/Text Editor"
 @onready var file_editor = $TabContainer/File
 @onready var save_dialog = $TabContainer/File/SaveDialog
@@ -21,13 +25,24 @@ func _ready() -> void:
 	automation_editor.min_y = min_y
 	automation_editor.max_y = max_y
 	automation_editor.exponential = exponential
+	automation_editor.minimum_point_spacing = minimum_point_spacing
+	
+	automation_generator.min_y = min_y
+	automation_generator.max_y = max_y
+	automation_generator.exponential = exponential
+	automation_generator.step_amount = step_amount
+	automation_generator.minimum_point_spacing = minimum_point_spacing
+	automation_generator.generate_automation_points.connect(_on_generate_automation)
+	automation_generator.init()
 	
 	text_editor.min_y = min_y
 	text_editor.max_y = max_y
+	text_editor.minimum_point_spacing = minimum_point_spacing
 	
 	file_editor.min_y = min_y
 	file_editor.max_y = max_y
 	file_editor.exponential = exponential
+	file_editor.minimum_point_spacing = minimum_point_spacing
 	
 	file_editor.automation_loaded.connect(_on_automation_file_loaded)
 	
@@ -38,6 +53,7 @@ func _ready() -> void:
 	else:
 		automation_editor.automation_points = automation_values
 		text_editor.automation_points = automation_values
+		
 		
 
 
@@ -92,3 +108,47 @@ func _on_automation_file_loaded(loaded_automation_points: Array, change_tab:= tr
 	automation_editor.automation_points = loaded_automation_points
 	if change_tab:
 		tab_container.current_tab = 0
+
+func _on_generate_automation() -> void:
+	var selection_start = automation_editor.selection_start
+	var selection_end = automation_editor.selection_end
+	var reset_selection = false
+	if selection_start == null or selection_end == null:
+		#nothing selected set the range for generation to be the visable screen region
+		selection_start = automation_editor.zoomed_offset
+		selection_end = (100 / automation_editor.zoom_factor) + automation_editor.zoomed_offset
+		reset_selection = true
+	selection_start = clamp(selection_start, 0, 100)
+	selection_end = clamp(selection_end, 0, 100)
+	automation_editor.selection_start = selection_start
+	automation_editor.selection_end = selection_end
+	
+	var new_automation_points = automation_generator.generate_automation(selection_start, selection_end, 1 / automation_editor.zoom_factor)
+	if new_automation_points.size() < 2:
+		#generation failed, keep any old values
+		return
+	
+	automation_editor.select_points_in_drag_range()
+	automation_editor.delete_selected_points(false, true)
+	
+	
+	
+	
+	automation_editor.automation_points.append_array(new_automation_points)
+	
+	if automation_editor.automation_points[automation_editor.automation_points.size() - 1]. x == 100:
+		var formatted_array = format_array_for_visual_editor(automation_editor.automation_points)
+		automation_editor.automation_points = formatted_array
+	automation_editor.select_points_in_drag_range()
+	
+	if reset_selection:
+		automation_editor.selection_start = null
+		automation_editor.selection_end = null
+	
+	automation_editor.clean_up_duplicate_values()
+	
+	#grab the focus back to the automation editor so added automation can be deleted if wanted
+	automation_editor.grab_focus()
+	
+	automation_editor.queue_redraw()
+	
