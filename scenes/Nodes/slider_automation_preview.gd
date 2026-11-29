@@ -7,6 +7,10 @@ var max_y = 10.
 
 var current_automation = []
 
+#func _notification(what: int) -> void:
+	#if what == NOTIFICATION_THEME_CHANGED:
+		#self.theme_type_variation = "automation_window"
+
 func automation_changed(new_automation: Array) -> void:
 	current_automation = new_automation.duplicate()
 	current_automation.sort_custom(sort_points)
@@ -30,10 +34,12 @@ func _draw() -> void:
 		if point_a.x > size.x:
 			continue
 		
-		draw_line(point_a, point_b, Color(0.7, 0.7, 0.7, 0.4), 1.0, true)
+		draw_line(point_a, point_b, get_theme_color("automation_line", "AutomationWindow"), 1.0, true)
 	
 func sort_points(a, b):
 	return a.x < b.x
+	
+
 	
 	
 func convert_to_screen_position(automation_point: Vector2) -> Vector2:

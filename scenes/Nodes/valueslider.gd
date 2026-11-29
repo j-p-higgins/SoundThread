@@ -37,8 +37,6 @@ func _ready() -> void:
 	automation_preview_generator.max_y = slider_properties.maximum_value
 	
 	if slider.get_meta("brk"): #check if slider can take a break file
-		print("can take brk data")
-
 		automation_edit_popup.set_item_disabled(0, false)
 	else: #if it can't take automation data updata menu to let user know
 		automation_edit_popup.set_item_disabled(0, true)

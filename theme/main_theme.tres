@@ -851,7 +851,7 @@ bg_color = Color(0.101961, 0.101961, 0.101961, 1)
 border_color = Color(0.175, 0.175, 0.175, 1)
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va2aj"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydmia"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -1195,6 +1195,7 @@ expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
 [resource]
+AutomationWindow/colors/automation_line = Color(0.701961, 0.701961, 0.701961, 0.501961)
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
@@ -1444,7 +1445,7 @@ PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_r8jmu")
 PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_r8jmu")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_75705")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_r8jmu")
-PopupPanel/styles/panel = SubResource("StyleBoxFlat_va2aj")
+PopupPanel/styles/panel = SubResource("StyleBoxFlat_ydmia")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 0
