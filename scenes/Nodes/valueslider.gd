@@ -4,9 +4,12 @@ extends VBoxContainer
 @onready var editor := window.get_node("AutomationEditor")
 @onready var slider = $HSplitContainer/HSlider
 @onready var label = $SliderLabel
+@onready var automation_preview_panel = $HSplitContainer/HSlider/AutomationPreview
+@onready var automation_preview_generator = $HSplitContainer/HSlider/AutomationPreview/AutomationPreviewGenerator
 var slider_properties := {}
 var undo_redo: UndoRedo
 var previous_value
+var slider_hovered
 signal meta_changed
 
 
@@ -31,6 +34,10 @@ func _ready() -> void:
 		"exponential" = slider.exp_edit,
 		"brk_data" = null
 	}
+	
+	automation_preview_generator.exponential = slider_properties.exponential
+	automation_preview_generator.min_y = slider_properties.minimum_value
+	automation_preview_generator.max_y = slider_properties.maximum_value
 
 
 func _on_h_slider_value_changed(value: float) -> void:
@@ -124,6 +131,7 @@ func on_automation_data_received(data):
 	if $HSplitContainer/HSlider/PopupMenu.get_item_count() <= 1:
 		$HSplitContainer/HSlider/PopupMenu.add_item("Remove Automation", 1)
 	_on_meta_changed()
+	automation_preview_generator.automation_changed(data)
 
 
 
@@ -152,3 +160,19 @@ func _on_h_slider_drag_ended(value_changed: bool) -> void:
 func set_slider_value(value: float) -> void:
 	slider.value = value
 	
+
+
+func _on_h_slider_mouse_entered() -> void:
+	if slider.has_meta("brk_data"):
+		slider_hovered = true
+		await get_tree().create_timer(0.5).timeout
+		if slider_hovered:
+			var local_pos = DisplayServer.mouse_get_position()  
+			automation_preview_panel.position = local_pos
+			automation_preview_panel.show()
+		
+
+
+func _on_h_slider_mouse_exited() -> void:
+	slider_hovered = false
+	automation_preview_panel.hide()
