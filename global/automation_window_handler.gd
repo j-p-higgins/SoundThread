@@ -40,18 +40,7 @@ func create_automation_window(slider_id: int, automation_parent_name: StringName
 	
 	get_tree().current_scene.add_child(automation_window)
 	
-	var control_script = get_tree().current_scene
-	var ui_scale = 1.0
-	if control_script.uiscale:
-		ui_scale = control_script.uiscale
-		
-	
-	if automation_window.content_scale_factor < ui_scale:
-		automation_window.size = automation_window.size * ui_scale
-		automation_window.min_size = automation_window.min_size * ui_scale
-		automation_window.content_scale_factor = ui_scale
-	
-	automation_window.add_to_group("popup_windows")
+	set_window_scaling(automation_window)
 	automation_window.popup()
 
 func close_windows(nodes: Array[StringName]) -> void:
@@ -60,3 +49,17 @@ func close_windows(nodes: Array[StringName]) -> void:
 			for node in nodes:
 				if child.get_meta("automation_parent_name") == node:
 					child.queue_free()
+
+func set_window_scaling(window: Window) -> void:
+	var control_script = get_tree().current_scene
+	var ui_scale = 1.0
+	if control_script.uiscale:
+		ui_scale = control_script.uiscale
+		
+	if window.content_scale_factor != ui_scale:
+		window.min_size = window.min_size * ui_scale
+		window.size = window.size * ui_scale
+		window.content_scale_factor = ui_scale
+	
+	window.add_to_group("popup_windows")
+	

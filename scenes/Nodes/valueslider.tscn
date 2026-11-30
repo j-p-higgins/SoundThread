@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://dya5kxx132fgp"]
 
 [ext_resource type="Script" uid="uid://bco7hof3wqck4" path="res://scenes/Nodes/valueslider.gd" id="1_4kxw6"]
-[ext_resource type="Script" uid="uid://duykdpsfmfw38" path="res://scenes/Nodes/breakfilemaker.gd" id="2_6ltu5"]
-[ext_resource type="Script" uid="uid://c503vew41pw80" path="res://scenes/main/scripts/color_rect_theme_invert.gd" id="2_du0of"]
+[ext_resource type="Script" uid="uid://bkmsdkfsi3x4g" path="res://scenes/Nodes/slider_automation_preview.gd" id="2_3tsok"]
+[ext_resource type="Script" uid="uid://bkcl0or3fol8s" path="res://scenes/Nodes/param_value_slider.gd" id="2_yydwv"]
 
 [node name="VBoxContainer" type="VBoxContainer"]
 custom_minimum_size = Vector2(270, 0)
@@ -24,12 +24,27 @@ custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 size_flags_vertical = 1
 value = 10.0
+script = ExtResource("2_yydwv")
 
 [node name="PopupMenu" type="PopupMenu" parent="HSplitContainer/HSlider"]
 size = Vector2i(200, 100)
 item_count = 1
 item_0/text = "Add Automation Settings"
 item_0/id = 0
+
+[node name="AutomationPreview" type="PopupPanel" parent="HSplitContainer/HSlider"]
+size = Vector2i(250, 150)
+mouse_passthrough = true
+
+[node name="AutomationPreviewGenerator" type="Control" parent="HSplitContainer/HSlider/AutomationPreview"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 246.0
+offset_bottom = 146.0
+mouse_filter = 1
+script = ExtResource("2_3tsok")
 
 [node name="LineEdit" type="LineEdit" parent="HSplitContainer"]
 layout_mode = 2
@@ -43,58 +58,11 @@ select_all_on_focus = true
 layout_mode = 2
 theme_override_constants/margin_bottom = 3
 
-[node name="BreakFileMaker" type="Window" parent="."]
-title = "Add Automation"
-position = Vector2i(340, 210)
-size = Vector2i(700, 300)
-visible = false
-exclusive = true
-unresizable = true
-
-[node name="Label" type="Label" parent="BreakFileMaker"]
-offset_left = 319.0
-offset_top = 255.0
-offset_right = 693.0
-offset_bottom = 300.0
-text = "Double click to add/remove automation"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="BreakFileMaker" groups=["invertable_background"]]
-offset_left = -20.0
-offset_top = 255.0
-offset_right = 716.0
-offset_bottom = 300.0
-mouse_filter = 2
-color = Color(0.101961, 0.101961, 0.101961, 0.329412)
-script = ExtResource("2_du0of")
-
-[node name="AutomationEditor" type="Control" parent="BreakFileMaker"]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("2_6ltu5")
-
-[node name="SaveAutomationButton" type="Button" parent="BreakFileMaker"]
-offset_left = 7.0
-offset_top = 262.0
-offset_right = 152.0
-offset_bottom = 295.0
-text = "Save Automation"
-
-[node name="CancelButton" type="Button" parent="BreakFileMaker"]
-offset_left = 159.0
-offset_top = 262.0
-offset_right = 304.0
-offset_bottom = 295.0
-text = "Cancel"
-
 [connection signal="drag_ended" from="HSplitContainer/HSlider" to="." method="_on_h_slider_drag_ended"]
 [connection signal="gui_input" from="HSplitContainer/HSlider" to="." method="_on_h_slider_gui_input"]
+[connection signal="mouse_entered" from="HSplitContainer/HSlider" to="." method="_on_h_slider_mouse_entered"]
+[connection signal="mouse_exited" from="HSplitContainer/HSlider" to="." method="_on_h_slider_mouse_exited"]
 [connection signal="value_changed" from="HSplitContainer/HSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="index_pressed" from="HSplitContainer/HSlider/PopupMenu" to="." method="_on_popup_menu_index_pressed"]
 [connection signal="focus_exited" from="HSplitContainer/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_submitted" from="HSplitContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
-[connection signal="close_requested" from="BreakFileMaker" to="." method="_on_break_file_maker_close_requested"]
-[connection signal="button_down" from="BreakFileMaker/SaveAutomationButton" to="." method="_on_save_automation_button_down"]
-[connection signal="button_down" from="BreakFileMaker/SaveAutomationButton" to="BreakFileMaker/AutomationEditor" method="_on_save_automation_button_down"]
-[connection signal="button_down" from="BreakFileMaker/CancelButton" to="." method="_on_save_automation_2_button_down"]
