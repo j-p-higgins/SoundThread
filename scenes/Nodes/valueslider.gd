@@ -41,6 +41,9 @@ func _ready() -> void:
 	else: #if it can't take automation data updata menu to let user know
 		automation_edit_popup.set_item_disabled(0, true)
 		automation_edit_popup.set_item_text(0, "Automation is not available for this parameter")
+		
+	AutomationWindowHandler.set_window_scaling(automation_preview_panel)
+
 
 func _on_h_slider_value_changed(value: float) -> void:
 	value_box.text = str(value)
