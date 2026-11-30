@@ -53,7 +53,14 @@ var curve_mode = "s_curve"
 
 var predraw_automation_count = 0
 
+#theme elements - filled with defaults just in case
 var default_font : Font = ThemeDB.fallback_font
+var colour_automation_line = Color(0.702, 0.702, 0.702, 0.502)
+var colour_automation_point_selected = Color(0.902, 0.902, 0.902)
+var colour_automation_point_unselected = Color(0.902, 0.902, 0.902, 0.506)
+var colour_grid_labels = Color(1.0, 1.0, 1.0, 0.2)
+var colour_grid_lines = Color(1.0, 1.0, 1.0, 0.106)
+var colour_selection_area = Color(0.902, 0.902, 0.902, 0.106)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -69,7 +76,14 @@ func _ready() -> void:
 		Input.set_custom_mouse_cursor(eraser_icon, Input.CURSOR_FORBIDDEN)
 		Input.set_custom_mouse_cursor(curve_icon, Input.CURSOR_WAIT)
 	
-	
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:
+		colour_automation_line = get_theme_color("automation_line", "AutomationWindow")
+		colour_automation_point_selected = get_theme_color("automation_point_selected", "AutomationWindow")
+		colour_automation_point_unselected = get_theme_color("automation_point_unselected", "AutomationWindow")
+		colour_grid_labels = get_theme_color("grid_labels", "AutomationWindow")
+		colour_grid_lines = get_theme_color("grid_lines", "AutomationWindow")
+		colour_selection_area = get_theme_color("selection_area", "AutomationWindow")
 	
 
 func _gui_input(event):
@@ -571,8 +585,8 @@ func _draw():
 		elif position < self.size.x:
 			pass
 			
-		draw_line(Vector2(position, 0), Vector2(position, self.size.y), Color(1, 1, 1, 0.1), 1)
-		draw_string(default_font, Vector2(position + 8, 16), str(i * 10) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.2))
+		draw_line(Vector2(position, 0), Vector2(position, self.size.y), colour_grid_lines, 1)
+		draw_string(default_font, Vector2(position + 8, 16), str(i * 10) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, colour_grid_labels)
 	
 	if zoom_factor >= 5:
 		for i in range(10):
@@ -582,8 +596,8 @@ func _draw():
 			elif position < self.size.x:
 				pass
 				
-			draw_line(Vector2(position, 0), Vector2(position, self.size.y), Color(1, 1, 1, 0.1), 1)
-			draw_string(default_font, Vector2(position + 8, 16), str((i * 10) + 5) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.2))
+			draw_line(Vector2(position, 0), Vector2(position, self.size.y), colour_grid_lines, 1)
+			draw_string(default_font, Vector2(position + 8, 16), str((i * 10) + 5) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, colour_grid_labels)
 	
 	
 	#sort points
@@ -615,21 +629,21 @@ func _draw():
 		if point_a.x > size.x:
 			continue
 		
-		draw_dashed_line(point_a, point_b, Color(0.7, 0.7, 0.7, 0.4), 2.0, 6.0, true, true)
+		draw_dashed_line(point_a, point_b, colour_automation_line, 2.0, 6.0, true, true)
 	
 	#draw rectangles for points
 	for point in screen_points:
 		if point.x >= 0 and point.x <= self.size.x:
 			if selected_screen_points.has(point):
-				draw_rect(Rect2(point.x - (point_size / 2), point.y  - (point_size / 2), point_size, point_size), Color(0.9, 0.9, 0.9, 1))
+				draw_rect(Rect2(point.x - (point_size / 2), point.y  - (point_size / 2), point_size, point_size), colour_automation_point_selected)
 			else:
-				draw_rect(Rect2(point.x - (point_size / 2), point.y  - (point_size / 2), point_size, point_size), Color(0.9, 0.9, 0.9, 0.5))
+				draw_rect(Rect2(point.x - (point_size / 2), point.y  - (point_size / 2), point_size, point_size), colour_automation_point_unselected)
 				
 	#draw selection area
 	if selection_start != null and selection_end != null:
 		var selection_start_screen = convert_to_screen_position(Vector2(selection_start, 0)).x
 		var selection_end_screen = convert_to_screen_position(Vector2(selection_end, 0)).x
-		draw_rect(Rect2(min(selection_start_screen, selection_end_screen), 0, abs(selection_end_screen - selection_start_screen), self.size.y), Color(0.9, 0.9, 0.9, 0.1))
+		draw_rect(Rect2(min(selection_start_screen, selection_end_screen), 0, abs(selection_end_screen - selection_start_screen), self.size.y), colour_selection_area)
 
 func convert_to_screen_position(automation_point: Vector2) -> Vector2:
 	var point_x_pos = convert_x_to_screen_position(automation_point.x)

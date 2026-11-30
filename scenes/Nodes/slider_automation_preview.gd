@@ -7,10 +7,6 @@ var max_y = 10.
 
 var current_automation = []
 
-#func _notification(what: int) -> void:
-	#if what == NOTIFICATION_THEME_CHANGED:
-		#self.theme_type_variation = "automation_window"
-
 func automation_changed(new_automation: Array) -> void:
 	current_automation = new_automation.duplicate()
 	current_automation.sort_custom(sort_points)
