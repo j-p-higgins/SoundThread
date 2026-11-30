@@ -79,21 +79,27 @@ func _on_close_requested() -> void:
 
 
 func _on_tab_container_tab_changed(tab: int) -> void:
-	var last_tab = tab_container.get_previous_tab()
+	var last_tab_number = tab_container.get_previous_tab()
+	var previous_automation
+	match last_tab_number:
+		0:
+			previous_automation = automation_editor.automation_points.duplicate()
+		1:
+			previous_automation = text_editor.automation_points.duplicate()
+		2:
+			previous_automation = file_editor.automation_points.duplicate()
+			
 	match tab:
 		0:
 			automation_editor.selected_points = []
-			automation_editor.automation_points = text_editor.automation_points.duplicate()
+			automation_editor.automation_points = previous_automation
 			automation_editor.automation_points = format_array_for_visual_editor(automation_editor.automation_points)
 			automation_editor.select_points_in_drag_range()
 		1:
-			text_editor.automation_points = automation_editor.automation_points.duplicate()
+			text_editor.automation_points = previous_automation
 			text_editor.create_gui()
 		2:
-			if last_tab == 0:
-				file_editor.automation_points = automation_editor.automation_points.duplicate()
-			else:
-				file_editor.automation_points = text_editor.automation_points.duplicate()
+			file_editor.automation_points = previous_automation
 				
 func format_array_for_visual_editor(array_to_format: Array) -> Array:
 	var last_point = array_to_format[array_to_format.size() - 1]
