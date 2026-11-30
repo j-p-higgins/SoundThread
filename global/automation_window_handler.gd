@@ -53,12 +53,17 @@ func close_windows(nodes: Array[StringName]) -> void:
 func set_window_scaling(window: Window) -> void:
 	var control_script = get_tree().current_scene
 	var ui_scale = 1.0
+	
 	if control_script.uiscale:
 		ui_scale = control_script.uiscale
-		
-	if window.content_scale_factor != ui_scale:
+
+	if window.content_scale_factor > ui_scale:
 		window.min_size = window.min_size * ui_scale
 		window.size = window.size * ui_scale
+		window.content_scale_factor = ui_scale
+	elif window.content_scale_factor < ui_scale:
+		window.size = window.size * ui_scale
+		window.min_size = window.min_size * ui_scale
 		window.content_scale_factor = ui_scale
 	
 	window.add_to_group("popup_windows")
