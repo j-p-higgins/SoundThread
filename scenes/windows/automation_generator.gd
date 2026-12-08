@@ -2,6 +2,8 @@ extends VBoxContainer
 
 signal generate_automation_points
 
+var automation_window
+
 var min_y: float
 var max_y: float
 var exponential: bool
@@ -17,12 +19,18 @@ var pulse_width = 50.0
 var chaos_speed = 10
 var random_smoothness = 0
 var drunk_step_size = 5.0
+var loaded_sound_files = []
+var selected_sound_file 
+
 
 @onready var ui_container = $GeneratorCustomUI
 @onready var generate_button = $GenerateAutomation
 @onready var function_container = $FunctionContainer
 @onready var function_editor = $FunctionContainer/FunctionEditor
 @onready var function_error_label = $FunctionErrorLabel
+@onready var envelope_container = $LoadSoundFileContainer
+@onready var sound_file_selector = $LoadSoundFileContainer/SoundFileSelector
+@onready var load_sound_file_dialog = $LoadSoundFile
 
 var value_slider = preload("res://scenes/Nodes/simpleslider.tscn")
 var rng = RandomNumberGenerator.new()
@@ -34,9 +42,13 @@ func init() -> void:
 
 func _on_generator_type_item_selected(index: int) -> void:
 			
+			
 	if index != 8:
+		envelope_container.hide()
+	if index != 9:
 		function_container.hide()
 		function_error_label.hide()
+	
 		
 	match index:
 		0, 1, 2, 3, 4: #sine triangle square saw ramp
@@ -249,8 +261,42 @@ func _on_generator_type_item_selected(index: int) -> void:
 				
 				for ui_element in [min_label, min_slider, max_label, max_slider, step_count_label, step_count_slider, step_size_label, step_size_slider]:
 					ui_container.add_child(ui_element)
-		8: #function
+		8: #extract envelope
 			if selected_generator != 8:
+				for child in ui_container.get_children():
+					child.queue_free()
+			var min_label = Label.new()
+			var min_slider = value_slider.instantiate()
+			var max_label = Label.new()
+			var max_slider = value_slider.instantiate()
+			
+			min_label.text = "Minimum Value:"
+			max_label.text = "Maxium Value:"
+
+			
+			min_slider.min_value = min_y
+			min_slider.max_value = max_y
+			min_slider.exponential = exponential
+			min_slider.step_amount = step_amount
+			min_slider.init_value = min_y
+			min_slider.value_changed.connect(_on_range_min_changed)
+			
+			max_slider.min_value = min_y
+			max_slider.max_value = max_y
+			max_slider.exponential = exponential
+			max_slider.step_amount = step_amount
+			max_slider.init_value = max_y
+			max_slider.value_changed.connect(_on_range_max_changed)
+			
+			
+			for ui_element in [min_label, min_slider, max_label, max_slider]:
+				ui_container.add_child(ui_element)
+					
+			envelope_container.show()
+			automation_window.request_input_files.emit(self)
+			
+		9: #function
+			if selected_generator != 9:
 				for child in ui_container.get_children():
 					child.queue_free()
 					
@@ -487,8 +533,11 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 					new_automation_points.append(Vector2(current_step - minimum_point_spacing, value))
 				else:
 					new_automation_points.append(Vector2(current_step, value))
+		
+		8: #extract envelope
+			pass
 				
-		8: #function generator
+		9: #function generator
 			function_error_label.hide()
 			var expression = Expression.new()
 			
@@ -585,3 +634,31 @@ func normalised_generation_to_value(t: float) -> float:
 		return exp(lerp(log_min, log_max, t))
 	
 	return lerp(range_min, range_max, t)
+
+func populate_loaded_files(loaded_files: Array) -> void:
+	loaded_sound_files = loaded_files
+	
+	sound_file_selector.clear()
+	
+	for file in loaded_files:
+		sound_file_selector.add_item(file.get_file())
+		
+	sound_file_selector.add_item("Load file")
+	
+	if loaded_files.size() > 0:
+		selected_sound_file = loaded_files[0]
+	else:
+		selected_sound_file = null
+		_on_sound_file_selector_item_selected(0)
+
+
+func _on_sound_file_selector_item_selected(index: int) -> void:
+	if index <= loaded_sound_files.size() -1:
+		selected_sound_file = loaded_sound_files[index]
+	else:
+		var interface_settings = ConfigHandler.load_interface_settings()
+		var load_folder = interface_settings.last_used_input_folder
+		if load_folder != "no_file" and DirAccess.open(load_folder) != null:
+			load_sound_file_dialog.current_dir = load_folder
+		
+		load_sound_file_dialog.popup()

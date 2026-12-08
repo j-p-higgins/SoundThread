@@ -68,6 +68,8 @@ func _ready() -> void:
 	load_from_filesystem()
 	check_cdp_location_set()
 	
+	AutomationWindowHandler.main_control = self
+	
 func load_scripts():
 	#load and initialise scripts
 	open_help = preload("res://scenes/main/scripts/open_help.gd").new()
@@ -853,3 +855,14 @@ func _on_redo_button_button_down() -> void:
 	await get_tree().process_frame
 	undo_redo.redo()
 	graph_edit.force_hide_tooltips()
+
+func get_all_input_files(automation_generator: Node) -> void:
+	var loaded_files = []
+	for child in graph_edit.get_children():
+		if child.has_meta("command") and child.get_meta("command") == "inputfile":
+			var loaded_file = child.get_node("AudioPlayer").get_meta("inputfile")
+			if loaded_file != null:
+				if !loaded_files.has(loaded_file):
+					loaded_files.append(loaded_file)
+			
+	automation_generator.populate_loaded_files(loaded_files)

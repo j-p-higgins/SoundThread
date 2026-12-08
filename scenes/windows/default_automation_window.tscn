@@ -180,7 +180,7 @@ text = "Automation Generator: "
 [node name="GeneratorType" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer"]
 layout_mode = 2
 selected = 0
-item_count = 9
+item_count = 10
 popup/item_0/text = "Sine"
 popup/item_0/id = 0
 popup/item_1/text = "Triangle"
@@ -197,12 +197,26 @@ popup/item_6/text = "Chaos"
 popup/item_6/id = 6
 popup/item_7/text = "Drunk Walk"
 popup/item_7/id = 7
-popup/item_8/text = "Function"
+popup/item_8/text = "Extract Envelope"
 popup/item_8/id = 8
+popup/item_9/text = "Function"
+popup/item_9/id = 9
 
 [node name="GeneratorCustomUI" type="GridContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
 layout_mode = 2
 columns = 4
+
+[node name="LoadSoundFileContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+layout_mode = 2
+text = "Sound File:"
+
+[node name="SoundFileSelector" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="FunctionContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
 visible = false
@@ -225,6 +239,13 @@ text = "Error: Could not parse given function"
 [node name="GenerateAutomation" type="Button" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
 layout_mode = 2
 text = "Generate"
+
+[node name="LoadSoundFile" type="FileDialog" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+filters = PackedStringArray("*.wav")
+use_native_dialog = true
 
 [node name="Text Editor" type="VBoxContainer" parent="TabContainer"]
 visible = false
@@ -426,6 +447,7 @@ fit_content = true
 [connection signal="text_submitted" from="TabContainer/Visual Editor/EditorData/YEdit" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_y_edit_text_submitted"]
 [connection signal="value_changed" from="TabContainer/Visual Editor/AutomationScrollBar" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_automation_scroll_bar_value_changed"]
 [connection signal="item_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer/GeneratorType" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_generator_type_item_selected"]
+[connection signal="item_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer/SoundFileSelector" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_sound_file_selector_item_selected"]
 [connection signal="pressed" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/GenerateAutomation" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_generate_automation_pressed"]
 [connection signal="item_selected" from="TabContainer/File/VBoxContainer/MIDITrackSelect" to="TabContainer/File" method="_on_midi_track_select_item_selected"]
 [connection signal="pressed" from="TabContainer/File/VBoxContainer/LoadButton" to="TabContainer/File" method="_on_load_button_pressed"]

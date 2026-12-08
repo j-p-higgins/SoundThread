@@ -1,5 +1,7 @@
 extends Window
 
+signal request_input_files
+
 const minimum_point_spacing = 0.1
 
 var min_x = 0.0 #min max values currently filled with arbitrary values, will be assigned when window is actually made
@@ -37,6 +39,7 @@ func _ready() -> void:
 	automation_generator.step_amount = step_amount
 	automation_generator.minimum_point_spacing = minimum_point_spacing
 	automation_generator.generate_automation_points.connect(_on_generate_automation)
+	automation_generator.automation_window = self
 	automation_generator.init()
 	
 	text_editor.min_y = min_y
