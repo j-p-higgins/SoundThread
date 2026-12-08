@@ -217,6 +217,7 @@ text = "Sound File:"
 [node name="SoundFileSelector" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+allow_reselect = true
 
 [node name="FunctionContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
 visible = false

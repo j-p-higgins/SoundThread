@@ -551,6 +551,8 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 				generated_envelope_file = generated_output_brk
 				
 				automation_window.run_process.emit(cdpprogs_location + "/envel", ["extract", "2", selected_sound_file, generated_output_brk, "5", "-d0.04"], automation_window, true)
+			else:
+				load_sound_file_dialog.popup()
 				
 		9: #function generator
 			function_error_label.hide()
