@@ -59,8 +59,6 @@ func _on_load_button_pressed() -> void:
 
 func _on_load_dialog_file_selected(path: String) -> void:
 	ConfigHandler.save_interface_settings("last_used_brk_load_folder", path.get_base_dir())
-	#regex for splitting string at whitespace
-	var regex = RegEx.create_from_string("\\S+")
 	
 	track_select.hide()
 	
@@ -85,12 +83,21 @@ func _on_load_dialog_file_selected(path: String) -> void:
 			automation_points = brk
 		return
 	
+	var loaded_automation_points = parse_file(path)
+	
+	if loaded_automation_points.size() > 1:
+		automation_loaded.emit(loaded_automation_points)
+		automation_points = loaded_automation_points
+	
+func parse_file(path: String, scale_y = false, min_scale = 0, max_scale = 1, scale_x = false, min_x = 0, max_x = 100) -> Array:
+	#regex for splitting string at whitespace
+	var regex = RegEx.create_from_string("\\S+")
 	var brk_file = FileAccess.open(path, FileAccess.READ)
 	
 	if brk_file == null:
 		error_label.text = "Error: Could not open file"
 		error_label.show()
-		return
+		return []
 		
 	var soundthread_format = false
 	var loaded_min_value = null
@@ -159,7 +166,7 @@ func _on_load_dialog_file_selected(path: String) -> void:
 	if loaded_automation_points.size() < 2:
 		error_label.text = "Error: No automation data found in file"
 		error_label.show()
-		return
+		return []
 	
 	if soundthread_format == true and (loaded_min_value == null or loaded_max_value == null or loaded_exponential == null):
 		#missing some meta data so treat as non-soundthread format
@@ -174,6 +181,12 @@ func _on_load_dialog_file_selected(path: String) -> void:
 				var normalised_y = value_to_normalised(loaded_y, loaded_min_value, loaded_max_value, loaded_exponential)
 				var remapped_y = normalised_to_value(normalised_y)
 				loaded_automation_points[i].y = remapped_y
+				
+	if scale_y:
+		for i in range(loaded_automation_points.size()):
+			var loaded_y = loaded_automation_points[i].y
+			var remapped_y = normalised_to_value(loaded_y, true, min_scale, max_scale)
+			loaded_automation_points[i].y = remapped_y
 	
 	#cleanup the data
 	loaded_automation_points.sort_custom(sort_points)
@@ -184,7 +197,7 @@ func _on_load_dialog_file_selected(path: String) -> void:
 		loaded_automation_points[i].y = clamp(loaded_automation_points[i].y, min_y, max_y)
 	if loaded_min_x != 0 or loaded_max_x != 100:
 		for i in range(loaded_automation_points.size()):
-			loaded_automation_points[i].x = remap(loaded_automation_points[i].x, loaded_min_x, loaded_max_x, 0, 100)
+			loaded_automation_points[i].x = remap(loaded_automation_points[i].x, loaded_min_x, loaded_max_x, min_x, max_x)
 			
 	for i in range(loaded_automation_points.size() -1, -1, -1):
 		if i == loaded_automation_points.size() - 1:
@@ -197,9 +210,7 @@ func _on_load_dialog_file_selected(path: String) -> void:
 				loaded_automation_points.remove_at(i)
 		
 			
-	if loaded_automation_points.size() > 1:
-		automation_loaded.emit(loaded_automation_points)
-		automation_points = loaded_automation_points
+	return loaded_automation_points
 
 func value_to_normalised(value: float, loaded_min_y: float, loaded_max_y: float, loaded_exponential: bool) -> float:
 	if loaded_exponential:
@@ -210,14 +221,19 @@ func value_to_normalised(value: float, loaded_min_y: float, loaded_max_y: float,
 	
 	return inverse_lerp(loaded_min_y, loaded_max_y, value)
 	
-func normalised_to_value(t: float) -> float:
+func normalised_to_value(t: float, custom_scale = false, custom_min = 0, custom_max = 1) -> float:
+	var min = min_y
+	var max = max_y
+	if custom_scale:
+		min = custom_min
+		max = custom_max
 	if exponential:
-		var log_min = log(min_y)
-		var log_max = log(max_y)
+		var log_min = log(min)
+		var log_max = log(max)
 		
 		return exp(lerp(log_min, log_max, t))
 	
-	return lerp(min_y, max_y, t)
+	return lerp(min, max, t)
 
 
 func _on_midi_track_select_item_selected(index: int) -> void:

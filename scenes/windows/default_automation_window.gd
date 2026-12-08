@@ -1,6 +1,7 @@
 extends Window
 
 signal request_input_files
+signal run_process
 
 const minimum_point_spacing = 0.1
 
@@ -143,16 +144,17 @@ func _on_generate_automation() -> void:
 	if new_automation_points.size() < 2:
 		#generation failed, keep any old values
 		return
+		
+	load_generated_automation(new_automation_points, reset_selection)
 	
+func load_generated_automation(new_automation_points: Array, reset_selection: bool) -> void:
 	automation_editor.select_points_in_drag_range()
 	automation_editor.delete_selected_points(false, true)
-	
-	
-	
+
 	
 	automation_editor.automation_points.append_array(new_automation_points)
 	
-	if automation_editor.automation_points[automation_editor.automation_points.size() - 1]. x == 100:
+	if automation_editor.automation_points[automation_editor.automation_points.size() - 1].x == 100:
 		var formatted_array = format_array_for_visual_editor(automation_editor.automation_points)
 		automation_editor.automation_points = formatted_array
 	automation_editor.select_points_in_drag_range()
@@ -167,4 +169,21 @@ func _on_generate_automation() -> void:
 	automation_editor.grab_focus()
 	
 	automation_editor.queue_redraw()
+	
+func process_complete(command: String, args: Array) -> void:
+	var generated_envelope_file = automation_generator.generated_envelope_file
+	if FileAccess.file_exists(generated_envelope_file):
+		var formatted_automation = file_editor.parse_file(generated_envelope_file, true, automation_generator.range_min, automation_generator.range_max, true, automation_editor.selection_start, automation_editor.selection_end)
+		
+		load_generated_automation(formatted_automation, false)
+		
+		#delete envelope file now processed
+		var is_windows = OS.get_name() == "Windows"
+		var delete_cmd = "del" if is_windows else "rm"
+		print(delete_cmd)
+		
+		run_process.emit(delete_cmd, [generated_envelope_file], self, false)
+		
+		
+	
 	

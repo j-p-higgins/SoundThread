@@ -866,3 +866,15 @@ func get_all_input_files(automation_generator: Node) -> void:
 					loaded_files.append(loaded_file)
 			
 	automation_generator.populate_loaded_files(loaded_files)
+	
+func run_single_command(command: String, args: Array, calling_node: Node, confirm_completion = false) -> void:
+	var is_windows = OS.get_name() == "Windows"
+	if is_windows:
+		command = command.replace("/", "\\")
+		for i in range(args.size()):
+			args[i] = args[i].replace("/", "\\")
+			
+	await run_thread.run_command(command, args)
+	
+	if confirm_completion:
+		calling_node.process_complete(command, args)

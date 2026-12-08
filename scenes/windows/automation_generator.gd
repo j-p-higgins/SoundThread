@@ -21,6 +21,7 @@ var random_smoothness = 0
 var drunk_step_size = 5.0
 var loaded_sound_files = []
 var selected_sound_file 
+var generated_envelope_file
 
 
 @onready var ui_container = $GeneratorCustomUI
@@ -535,7 +536,21 @@ func generate_automation(selection_start: float, selection_end: float, point_spa
 					new_automation_points.append(Vector2(current_step, value))
 		
 		8: #extract envelope
-			pass
+			var cdpprogs = ConfigHandler.load_cdpprogs_settings()
+			var cdpprogs_location = cdpprogs.location
+			if selected_sound_file != null:
+				#get the current time in hh-mm-ss format as default : causes file name issues
+				var time_dict = Time.get_time_dict_from_system()
+				# Pad with zeros to ensure two digits for hour, minute, second
+				var hour = str(time_dict.hour).pad_zeros(2)
+				var minute = str(time_dict.minute).pad_zeros(2)
+				var second = str(time_dict.second).pad_zeros(2)
+				var time_str = hour + "-" + minute + "-" + second
+				
+				var generated_output_brk = selected_sound_file.get_basename() + "_env_" + time_str + ".brk"
+				generated_envelope_file = generated_output_brk
+				
+				automation_window.run_process.emit(cdpprogs_location + "/envel", ["extract", "2", selected_sound_file, generated_output_brk, "5", "-d0.04"], automation_window, true)
 				
 		9: #function generator
 			function_error_label.hide()
@@ -662,3 +677,16 @@ func _on_sound_file_selector_item_selected(index: int) -> void:
 			load_sound_file_dialog.current_dir = load_folder
 		
 		load_sound_file_dialog.popup()
+
+
+func _on_load_sound_file_file_selected(path: String) -> void:
+	loaded_sound_files.append(path)
+	selected_sound_file = path
+	
+	sound_file_selector.remove_item(sound_file_selector.item_count - 1)
+	
+	sound_file_selector.add_item(path.get_file())
+	
+	sound_file_selector.select(sound_file_selector.item_count - 1)
+	
+	sound_file_selector.add_item("Load file")

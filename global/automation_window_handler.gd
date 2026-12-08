@@ -41,6 +41,7 @@ func create_automation_window(slider_id: int, automation_parent_name: StringName
 	automation_window.param_help = slider_properties.parameter_help
 	
 	automation_window.request_input_files.connect(main_control.get_all_input_files)
+	automation_window.run_process.connect(main_control.run_single_command)
 	
 	get_tree().current_scene.add_child(automation_window)
 	
