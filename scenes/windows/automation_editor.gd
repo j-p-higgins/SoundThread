@@ -299,7 +299,7 @@ func delete_selected_points(remove_selection_box = true, allow_deletion_of_start
 		
 func select_points(automation_value: Vector2, shift_pressed: bool) -> void:
 
-	var point_selected = get_point_at_pos(automation_value, 1)
+	var point_selected = get_point_at_pos(automation_value, 1.5)
 	
 	if point_selected == -1:
 		selected_points.clear()
