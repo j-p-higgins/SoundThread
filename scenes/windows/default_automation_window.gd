@@ -10,12 +10,16 @@ var exponential: bool
 var step_amount: float
 var slider_value: float
 var automation_values
+var param_help = ""
+
+var previous_automation #used for switching tabs
 
 @onready var tab_container = $TabContainer
 @onready var automation_editor = $"TabContainer/Visual Editor/PanelContainer/AutomationEditor"
 @onready var automation_generator = $"TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"
 @onready var text_editor = $"TabContainer/Text Editor"
 @onready var file_editor = $TabContainer/File
+@onready var help_window = $"TabContainer/?"
 @onready var save_dialog = $TabContainer/File/SaveDialog
 
 # Called when the node enters the scene tree for the first time.
@@ -54,7 +58,9 @@ func _ready() -> void:
 		automation_editor.automation_points = automation_values
 		text_editor.automation_points = automation_values
 		
-		
+	help_window.param_title_text = self.title
+	help_window.param_help_text = param_help
+	help_window.setup_help_window()
 
 
 func _on_close_requested() -> void:
@@ -68,6 +74,8 @@ func _on_close_requested() -> void:
 			data = text_editor.automation_points
 		2:
 			data = file_editor.automation_points
+		_:
+			data = previous_automation
 	if data != [Vector2(0.0, slider_value), Vector2(100, slider_value)]:
 		#if it does equal this no automation was added only the default state was loaded up and then closed again so dont save
 		var instance_id = self.get_meta("slider_id")
@@ -80,7 +88,6 @@ func _on_close_requested() -> void:
 
 func _on_tab_container_tab_changed(tab: int) -> void:
 	var last_tab_number = tab_container.get_previous_tab()
-	var previous_automation
 	match last_tab_number:
 		0:
 			previous_automation = automation_editor.automation_points.duplicate()

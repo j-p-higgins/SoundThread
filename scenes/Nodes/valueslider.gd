@@ -24,6 +24,7 @@ func _ready() -> void:
 	slider_properties = {
 		"node_title" = node_title,
 		"parameter_name" = label.text,
+		"parameter_help" = self.tooltip_text,
 		"minimum_value" = slider.min_value, 
 		"maximum_value" = slider.max_value, 
 		"step_amount" = slider.step, 

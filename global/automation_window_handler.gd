@@ -37,6 +37,7 @@ func create_automation_window(slider_id: int, automation_parent_name: StringName
 	automation_window.step_amount = slider_properties.step_amount
 	automation_window.slider_value = slider_value
 	automation_window.automation_values = slider_properties.brk_data
+	automation_window.param_help = slider_properties.parameter_help
 	
 	get_tree().current_scene.add_child(automation_window)
 	

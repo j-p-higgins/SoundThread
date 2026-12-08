@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cl1n10pr77gii"]
+[gd_scene load_steps=11 format=3 uid="uid://cl1n10pr77gii"]
 
 [ext_resource type="Script" uid="uid://cpkeju5o2ymso" path="res://scenes/windows/default_automation_window.gd" id="1_6moma"]
 [ext_resource type="Script" uid="uid://biey12ipsj6bp" path="res://scenes/windows/automation_editor.gd" id="2_7tbcr"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dtjkmo61agvet" path="res://scenes/windows/text_editor.gd" id="7_7tc6s"]
 [ext_resource type="Script" uid="uid://onedjgwcxqlv" path="res://scenes/windows/automation_generator.gd" id="7_upuws"]
 [ext_resource type="Script" uid="uid://b4o80mervxkd2" path="res://scenes/windows/load_save_automation_file.gd" id="8_r8yjv"]
+[ext_resource type="Script" uid="uid://ba4mhihm22dtr" path="res://scenes/windows/automation_window_help.gd" id="10_166by"]
 
 [node name="Window" type="Window"]
 initial_position = 2
@@ -303,6 +304,114 @@ access = 2
 filters = PackedStringArray("*.brk", "*.txt", "*.mid")
 use_native_dialog = true
 
+[node name="?" type="MarginContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+script = ExtResource("10_166by")
+metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/?"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/?/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ParmTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Node and parameter name here"
+
+[node name="ParamHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Param help here"
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="HelpTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Automation Window"
+
+[node name="AutomationHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle2" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Visual Editor"
+
+[node name="VisualEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle3" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Text Editor"
+
+[node name="TextEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle4" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "File"
+
+[node name="FileHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="tab_changed" from="TabContainer" to="." method="_on_tab_container_tab_changed"]
 [connection signal="toggled" from="TabContainer/Visual Editor/EditorData/PencilButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_pencil_button_toggled"]
@@ -323,3 +432,6 @@ use_native_dialog = true
 [connection signal="pressed" from="TabContainer/File/VBoxContainer/SaveButton" to="TabContainer/File" method="_on_save_button_pressed"]
 [connection signal="file_selected" from="TabContainer/File/SaveDialog" to="TabContainer/File" method="_on_save_dialog_file_selected"]
 [connection signal="file_selected" from="TabContainer/File/LoadDialog" to="TabContainer/File" method="_on_load_dialog_file_selected"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/VisualEditorHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/TextEditorHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/FileHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]
