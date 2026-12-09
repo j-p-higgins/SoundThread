@@ -864,6 +864,8 @@ func get_all_input_files(automation_generator: Node) -> void:
 			if loaded_file != null:
 				if !loaded_files.has(loaded_file):
 					loaded_files.append(loaded_file)
+	if Global.cdpoutput != "no_file":
+		loaded_files.append(Global.cdpoutput)
 			
 	automation_generator.populate_loaded_files(loaded_files)
 	
