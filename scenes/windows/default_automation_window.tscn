@@ -351,7 +351,7 @@ initial_position = 4
 ok_button_text = "Open"
 file_mode = 0
 access = 2
-filters = PackedStringArray("*.brk", "*.txt", "*.mid")
+filters = PackedStringArray("*.brk", "*.txt")
 use_native_dialog = true
 
 [node name="?" type="MarginContainer" parent="TabContainer"]

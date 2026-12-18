@@ -131,7 +131,7 @@ func _on_load_dialog_file_selected(path: String) -> void:
 		automation_loaded.emit(loaded_automation_points)
 		
 	
-func parse_file(path: String, scale_y: bool, min_scale, max_scale) -> Array:
+func parse_file(path: String, scale_y: bool, min_scale, max_scale, scale_x = false, min_x = 0, max_x = 100) -> Array:
 	#regex for splitting string at whitespace
 	var regex = RegEx.create_from_string("\\S+")
 	var brk_file = FileAccess.open(path, FileAccess.READ)
