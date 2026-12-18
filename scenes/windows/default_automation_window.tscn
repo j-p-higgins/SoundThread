@@ -1,0 +1,490 @@
+[gd_scene load_steps=11 format=3 uid="uid://cl1n10pr77gii"]
+
+[ext_resource type="Script" uid="uid://cpkeju5o2ymso" path="res://scenes/windows/default_automation_window.gd" id="1_6moma"]
+[ext_resource type="Script" uid="uid://biey12ipsj6bp" path="res://scenes/windows/automation_editor.gd" id="2_7tbcr"]
+[ext_resource type="ButtonGroup" uid="uid://d1tysjtn3g6fe" path="res://scenes/windows/automation_alt_modes_button_group.tres" id="3_y26o1"]
+[ext_resource type="Texture2D" uid="uid://bgr4hcmpink18" path="res://theme/images/pencil_button_icon.png" id="4_ewkop"]
+[ext_resource type="Texture2D" uid="uid://b4vdhvlwnr7hj" path="res://theme/images/eraser_button_icon.png" id="5_lv33r"]
+[ext_resource type="Texture2D" uid="uid://l71lsveqj5nh" path="res://theme/images/s_curve_button.png" id="6_ip41q"]
+[ext_resource type="Script" uid="uid://dtjkmo61agvet" path="res://scenes/windows/text_editor.gd" id="7_7tc6s"]
+[ext_resource type="Script" uid="uid://onedjgwcxqlv" path="res://scenes/windows/automation_generator.gd" id="7_upuws"]
+[ext_resource type="Script" uid="uid://b4o80mervxkd2" path="res://scenes/windows/load_save_automation_file.gd" id="8_r8yjv"]
+[ext_resource type="Script" uid="uid://ba4mhihm22dtr" path="res://scenes/windows/automation_window_help.gd" id="10_166by"]
+
+[node name="Window" type="Window"]
+initial_position = 2
+size = Vector2i(810, 600)
+min_size = Vector2i(810, 600)
+script = ExtResource("1_6moma")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = -6.0
+offset_top = -8.0
+offset_right = 715.0
+offset_bottom = 30.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.0588235, 0.0588235, 0.0588235, 0.917647)
+
+[node name="TabContainer" type="TabContainer" parent="."]
+custom_minimum_size = Vector2(700, 501)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 1
+current_tab = 0
+tab_focus_mode = 1
+
+[node name="Visual Editor" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor"]
+layout_mode = 2
+theme_override_constants/margin_top = 1
+
+[node name="EditorData" type="HBoxContainer" parent="TabContainer/Visual Editor"]
+layout_mode = 2
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+
+[node name="PencilButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Draw when holding alt"
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("3_y26o1")
+icon = ExtResource("4_ewkop")
+icon_alignment = 1
+expand_icon = true
+
+[node name="EraseButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Erase when holding alt"
+toggle_mode = true
+button_group = ExtResource("3_y26o1")
+icon = ExtResource("5_lv33r")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ExpandVButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Stretch vertically when holding alt"
+toggle_mode = true
+button_group = ExtResource("3_y26o1")
+text = "↕"
+
+[node name="ExpandHButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Stretch horizontally when holding alt"
+toggle_mode = true
+button_group = ExtResource("3_y26o1")
+text = "↔"
+
+[node name="SkewButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Tilt when holding alt"
+toggle_mode = true
+button_group = ExtResource("3_y26o1")
+text = "↗"
+
+[node name="CurveButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+tooltip_text = "Draw curve when holding alt  (click button to cycle between curve shapes)"
+toggle_mode = true
+button_group = ExtResource("3_y26o1")
+icon = ExtResource("6_ip41q")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="XLabel" type="Label" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+text = "X:"
+
+[node name="XEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+
+[node name="YLabel" type="Label" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+text = "Y:"
+
+[node name="YEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer/Visual Editor"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AutomationEditor" type="Control" parent="TabContainer/Visual Editor/PanelContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+script = ExtResource("2_7tbcr")
+
+[node name="AutomationScrollBar" type="HScrollBar" parent="TabContainer/Visual Editor"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+page = 100.0
+
+[node name="Label" type="Label" parent="TabContainer/Visual Editor"]
+visible = false
+layout_mode = 2
+
+[node name="TempPadding" type="MarginContainer" parent="TabContainer/Visual Editor"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_top = 63
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="AutomationGenerator" type="VBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2"]
+layout_mode = 2
+script = ExtResource("7_upuws")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer"]
+layout_mode = 2
+text = "Automation Generator: "
+
+[node name="GeneratorType" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 10
+popup/item_0/text = "Sine"
+popup/item_0/id = 0
+popup/item_1/text = "Triangle"
+popup/item_1/id = 1
+popup/item_2/text = "Square"
+popup/item_2/id = 2
+popup/item_3/text = "Saw"
+popup/item_3/id = 3
+popup/item_4/text = "Ramp"
+popup/item_4/id = 4
+popup/item_5/text = "Random"
+popup/item_5/id = 5
+popup/item_6/text = "Chaos"
+popup/item_6/id = 6
+popup/item_7/text = "Drunk Walk"
+popup/item_7/id = 7
+popup/item_8/text = "Extract Envelope"
+popup/item_8/id = 8
+popup/item_9/text = "Function"
+popup/item_9/id = 9
+
+[node name="GeneratorCustomUI" type="GridContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+layout_mode = 2
+columns = 4
+
+[node name="LoadSoundFileContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+layout_mode = 2
+text = "Sound File:"
+
+[node name="SoundFileSelector" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+allow_reselect = true
+
+[node name="FunctionContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer"]
+layout_mode = 2
+text = "y ="
+
+[node name="FunctionEditor" type="LineEdit" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "x"
+
+[node name="FunctionErrorLabel" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+visible = false
+layout_mode = 2
+text = "Error: Could not parse given function"
+
+[node name="GenerateAutomation" type="Button" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+layout_mode = 2
+text = "Generate"
+
+[node name="LoadSoundFile" type="FileDialog" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.wav")
+use_native_dialog = true
+
+[node name="Text Editor" type="VBoxContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+script = ExtResource("7_7tc6s")
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Text Editor"]
+custom_minimum_size = Vector2(786, 564)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Text Editor/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+
+[node name="TextEditorGridContainer" type="GridContainer" parent="TabContainer/Text Editor/ScrollContainer/MarginContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="File" type="MarginContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+script = ExtResource("8_r8yjv")
+metadata/_tab_index = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/File"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/File/CenterContainer"]
+custom_minimum_size = Vector2(786, 564)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Import"
+
+[node name="SetScale" type="OptionButton" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Scale Values"
+popup/item_0/id = 0
+popup/item_1/text = "Clip Values"
+popup/item_1/id = 1
+
+[node name="ImportSliderContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="ImportOptionsContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+columns = 2
+
+[node name="ErrorLabel" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Error: No automation data found in file"
+
+[node name="MIDITrackSelect" type="ItemList" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+auto_height = true
+
+[node name="LoadButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Import Automation File"
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="Label2" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Export"
+
+[node name="SaveButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Export Automation File"
+
+[node name="SaveDialog" type="FileDialog" parent="TabContainer/File"]
+title = "Export Automation File"
+initial_position = 4
+access = 2
+filters = PackedStringArray("*.brk", "*.txt")
+use_native_dialog = true
+
+[node name="LoadDialog" type="FileDialog" parent="TabContainer/File"]
+auto_translate_mode = 1
+title = "Open a File"
+initial_position = 4
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.brk", "*.txt")
+use_native_dialog = true
+
+[node name="?" type="MarginContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+script = ExtResource("10_166by")
+metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/?"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/?/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ParmTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Node and parameter name here"
+
+[node name="ParamHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Param help here"
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="HelpTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Automation Window"
+
+[node name="AutomationHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle2" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Visual Editor"
+
+[node name="VisualEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle3" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Text Editor"
+
+[node name="TextEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+
+[node name="HelpTitle4" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "File"
+
+[node name="FileHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
+theme_override_constants/table_v_separation = 8
+theme_override_constants/table_h_separation = 10
+bbcode_enabled = true
+text = "Help Text goes in here"
+fit_content = true
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="tab_changed" from="TabContainer" to="." method="_on_tab_container_tab_changed"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/PencilButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_pencil_button_toggled"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/EraseButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_erase_button_toggled"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/ExpandVButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_expand_v_button_toggled"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/ExpandHButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_expand_h_button_toggled"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/SkewButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_skew_button_toggled"]
+[connection signal="toggled" from="TabContainer/Visual Editor/EditorData/CurveButton" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_curve_button_toggled"]
+[connection signal="focus_exited" from="TabContainer/Visual Editor/EditorData/XEdit" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_x_edit_focus_exited"]
+[connection signal="text_submitted" from="TabContainer/Visual Editor/EditorData/XEdit" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_x_edit_text_submitted"]
+[connection signal="focus_exited" from="TabContainer/Visual Editor/EditorData/YEdit" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_y_edit_focus_exited"]
+[connection signal="text_submitted" from="TabContainer/Visual Editor/EditorData/YEdit" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_y_edit_text_submitted"]
+[connection signal="value_changed" from="TabContainer/Visual Editor/AutomationScrollBar" to="TabContainer/Visual Editor/PanelContainer/AutomationEditor" method="_on_automation_scroll_bar_value_changed"]
+[connection signal="item_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer/GeneratorType" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_generator_type_item_selected"]
+[connection signal="item_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer/SoundFileSelector" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_sound_file_selector_item_selected"]
+[connection signal="pressed" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/GenerateAutomation" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_generate_automation_pressed"]
+[connection signal="file_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFile" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_load_sound_file_file_selected"]
+[connection signal="item_selected" from="TabContainer/File/CenterContainer/VBoxContainer/SetScale" to="TabContainer/File" method="_on_set_scale_item_selected"]
+[connection signal="item_selected" from="TabContainer/File/CenterContainer/VBoxContainer/MIDITrackSelect" to="TabContainer/File" method="_on_midi_track_select_item_selected"]
+[connection signal="pressed" from="TabContainer/File/CenterContainer/VBoxContainer/LoadButton" to="TabContainer/File" method="_on_load_button_pressed"]
+[connection signal="pressed" from="TabContainer/File/CenterContainer/VBoxContainer/SaveButton" to="TabContainer/File" method="_on_save_button_pressed"]
+[connection signal="file_selected" from="TabContainer/File/SaveDialog" to="TabContainer/File" method="_on_save_dialog_file_selected"]
+[connection signal="file_selected" from="TabContainer/File/LoadDialog" to="TabContainer/File" method="_on_load_dialog_file_selected"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/VisualEditorHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/TextEditorHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]
+[connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/FileHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]

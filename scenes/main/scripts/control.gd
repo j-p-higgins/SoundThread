@@ -68,6 +68,8 @@ func _ready() -> void:
 	load_from_filesystem()
 	check_cdp_location_set()
 	
+	AutomationWindowHandler.main_control = self
+	
 func load_scripts():
 	#load and initialise scripts
 	open_help = preload("res://scenes/main/scripts/open_help.gd").new()
@@ -112,9 +114,20 @@ func scale_ui(scale_multiplier: float):
 	#goes through popup_windows group and scales all popups and resizes them
 	for window in get_tree().get_nodes_in_group("popup_windows"):
 		if old_uiscale != 0: #if ui scale = 0 this is the first time this is being adjusted so no need to revert values back to default first
-			window.size = (window.size / old_uiscale) * uiscale
+			if old_uiscale < uiscale:
+				window.size = (window.size / old_uiscale) * uiscale
+				window.min_size = (window.min_size / old_uiscale) * uiscale
+			else:
+				window.min_size = (window.min_size / old_uiscale) * uiscale
+				window.size = (window.size / old_uiscale) * uiscale
 		else:
-			window.size = window.size * uiscale
+			if old_uiscale < uiscale:
+				window.size = window.size * uiscale
+				window.min_size = window.min_size * uiscale
+			else:
+				window.min_size = window.min_size * uiscale
+				window.size = window.size * uiscale
+			
 		window.content_scale_factor = uiscale
 	
 
@@ -842,3 +855,28 @@ func _on_redo_button_button_down() -> void:
 	await get_tree().process_frame
 	undo_redo.redo()
 	graph_edit.force_hide_tooltips()
+
+func get_all_input_files(automation_generator: Node) -> void:
+	var loaded_files = []
+	for child in graph_edit.get_children():
+		if child.has_meta("command") and child.get_meta("command") == "inputfile":
+			var loaded_file = child.get_node("AudioPlayer").get_meta("inputfile")
+			if loaded_file != null:
+				if !loaded_files.has(loaded_file):
+					loaded_files.append(loaded_file)
+	if Global.cdpoutput != "no_file":
+		loaded_files.append(Global.cdpoutput)
+			
+	automation_generator.populate_loaded_files(loaded_files)
+	
+func run_single_command(command: String, args: Array, calling_node: Node, confirm_completion = false) -> void:
+	var is_windows = OS.get_name() == "Windows"
+	if is_windows:
+		command = command.replace("/", "\\")
+		for i in range(args.size()):
+			args[i] = args[i].replace("/", "\\")
+			
+	await run_thread.run_command(command, args)
+	
+	if confirm_completion:
+		calling_node.process_complete(command, args)

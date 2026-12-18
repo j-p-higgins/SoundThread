@@ -170,6 +170,7 @@ func _make_node(command: String, skip_undo_redo := false) -> GraphNode:
 						var hslider = slider.get_node("HSplitContainer/HSlider")
 						hslider.set_meta("brk", brk)
 						hslider.set_meta("time", time)
+						hslider.set_meta("outputduration", outputduration)
 						hslider.set_meta("min", minimum)
 						hslider.set_meta("max", maximum)
 						hslider.set_meta("flag", flag)
@@ -189,11 +190,6 @@ func _make_node(command: String, skip_undo_redo := false) -> GraphNode:
 						if outputduration:
 							graphnode.set_meta("outputduration", value)
 							
-						#scale automation window
-						var automationwindow = slider.get_node("BreakFileMaker")
-						if automationwindow.content_scale_factor < control_script.uiscale:
-							automationwindow.size = automationwindow.size * control_script.uiscale
-							automationwindow.content_scale_factor = control_script.uiscale
 						
 						graphnode.add_child(slider)
 					
@@ -410,6 +406,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _on_graph_edit_delete_nodes_request(nodes: Array[StringName]) -> void:
 	if nodes.size() == 0:
 		return
+	
+	AutomationWindowHandler.close_windows(nodes)
 	
 	control_script.undo_redo.create_action("Delete Nodes")
 	

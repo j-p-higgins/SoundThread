@@ -185,6 +185,7 @@ func load_graph_edit(path: String):
 											new_array.append(Vector2(x, y))
 								value = new_array
 							slider.set_meta(key, value)
+							slider.init_loaded_slider()
 				else:
 					slider.value = slider_info
 		
