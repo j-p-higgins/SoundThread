@@ -50,7 +50,9 @@ func _ready() -> void:
 	file_editor.min_y = min_y
 	file_editor.max_y = max_y
 	file_editor.exponential = exponential
+	file_editor.step_amount = step_amount
 	file_editor.minimum_point_spacing = minimum_point_spacing
+	file_editor.setup_ui()
 	
 	file_editor.automation_loaded.connect(_on_automation_file_loaded)
 	

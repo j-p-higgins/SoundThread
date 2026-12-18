@@ -6,15 +6,56 @@ var minimum_point_spacing = 0.1
 var min_y: float
 var max_y: float
 var exponential: bool
+var step_amount: float
 
 var automation_points = []
 var midi_import = {}
+var range_min
+var range_max
+var scale_y_values = true
 
-@onready var error_label = $VBoxContainer/ErrorLabel
-@onready var track_select = $VBoxContainer/MIDITrackSelect
+var value_slider = preload("res://scenes/Nodes/simpleslider.tscn")
+
+@onready var error_label = $CenterContainer/VBoxContainer/ErrorLabel
+@onready var track_select = $CenterContainer/VBoxContainer/MIDITrackSelect
+@onready var import_slider_container = $CenterContainer/VBoxContainer/ImportSliderContainer
 
 func _ready() -> void:
 	error_label.hide()
+	
+	
+func setup_ui() -> void:
+	var min_label = Label.new()
+	var min_slider = value_slider.instantiate()
+	var max_label = Label.new()
+	var max_slider = value_slider.instantiate()
+	
+	min_label.text = "Minimum Value:"
+	max_label.text = "Maximum Value:"
+	
+	min_slider.min_value = min_y
+	min_slider.max_value = max_y
+	min_slider.exponential = exponential
+	min_slider.step_amount = step_amount
+	min_slider.init_value = min_y
+	min_slider.value_changed.connect(_on_range_min_changed)
+	
+	max_slider.min_value = min_y
+	max_slider.max_value = max_y
+	max_slider.exponential = exponential
+	max_slider.step_amount = step_amount
+	max_slider.init_value = max_y
+	max_slider.value_changed.connect(_on_range_max_changed)
+	
+	
+	for ui_element in [min_label, min_slider, max_label, max_slider]:
+		import_slider_container.add_child(ui_element)
+		
+func _on_range_min_changed(value: float) -> void:
+	range_min = value
+	
+func _on_range_max_changed(value: float) -> void:
+	range_max = value
 
 func _on_save_button_pressed() -> void:
 	var interface_settings = ConfigHandler.load_interface_settings()
@@ -83,13 +124,14 @@ func _on_load_dialog_file_selected(path: String) -> void:
 			automation_points = brk
 		return
 	
-	var loaded_automation_points = parse_file(path)
+	var loaded_automation_points = parse_file(path, scale_y_values, range_min, range_max)
 	
 	if loaded_automation_points.size() > 1:
-		automation_loaded.emit(loaded_automation_points)
 		automation_points = loaded_automation_points
+		automation_loaded.emit(loaded_automation_points)
+		
 	
-func parse_file(path: String, scale_y = false, min_scale = 0, max_scale = 1, scale_x = false, min_x = 0, max_x = 100) -> Array:
+func parse_file(path: String, scale_y: bool, min_scale, max_scale) -> Array:
 	#regex for splitting string at whitespace
 	var regex = RegEx.create_from_string("\\S+")
 	var brk_file = FileAccess.open(path, FileAccess.READ)
@@ -167,25 +209,34 @@ func parse_file(path: String, scale_y = false, min_scale = 0, max_scale = 1, sca
 		error_label.text = "Error: No automation data found in file"
 		error_label.show()
 		return []
-	
+
 	if soundthread_format == true and (loaded_min_value == null or loaded_max_value == null or loaded_exponential == null):
 		#missing some meta data so treat as non-soundthread format
 		print("Malformed meta data, treating file as non-soundthread format")
 		soundthread_format = false
 	
 	if soundthread_format:
-		if loaded_min_value != min_y or loaded_max_value != max_y or loaded_exponential != exponential:
+		if scale_y:
+			#if loaded_min_value != min_y or loaded_max_value != max_y or loaded_exponential != exponential:
 			#if needed rescale values to match the current process
 			for i in range(loaded_automation_points.size()):
 				var loaded_y = loaded_automation_points[i].y
 				var normalised_y = value_to_normalised(loaded_y, loaded_min_value, loaded_max_value, loaded_exponential)
-				var remapped_y = normalised_to_value(normalised_y)
+				var remapped_y = normalised_to_value(normalised_y, true, min_scale, max_scale)
 				loaded_automation_points[i].y = remapped_y
 				
-	if scale_y:
+	if !soundthread_format and scale_y:
+		var min_in_file = loaded_automation_points[0].y
+		var max_in_file = loaded_automation_points[0].y
+		for point in loaded_automation_points:
+			if point.y < min_in_file:
+				min_in_file = point.y
+			if point.y > max_in_file:
+				max_in_file = point.y
 		for i in range(loaded_automation_points.size()):
 			var loaded_y = loaded_automation_points[i].y
-			var remapped_y = normalised_to_value(loaded_y, true, min_scale, max_scale)
+			var normalised_y = value_to_normalised(loaded_y, min_in_file, max_in_file, false)
+			var remapped_y = normalised_to_value(normalised_y, true, min_scale, max_scale)
 			loaded_automation_points[i].y = remapped_y
 	
 	#cleanup the data
@@ -194,7 +245,7 @@ func parse_file(path: String, scale_y = false, min_scale = 0, max_scale = 1, sca
 	var loaded_max_x = loaded_automation_points[loaded_automation_points.size() - 1].x
 	for i in range(loaded_automation_points.size()):
 		#clip automation values to the current parameters range
-		loaded_automation_points[i].y = clamp(loaded_automation_points[i].y, min_y, max_y)
+		loaded_automation_points[i].y = clamp(loaded_automation_points[i].y, min(min_scale, max_scale), max(min_scale, max_scale))
 	if loaded_min_x != 0 or loaded_max_x != 100:
 		for i in range(loaded_automation_points.size()):
 			loaded_automation_points[i].x = remap(loaded_automation_points[i].x, loaded_min_x, loaded_max_x, min_x, max_x)
@@ -209,7 +260,6 @@ func parse_file(path: String, scale_y = false, min_scale = 0, max_scale = 1, sca
 			if abs(loaded_automation_points[i + 1].x - loaded_automation_points[i].x) < minimum_point_spacing:
 				loaded_automation_points.remove_at(i)
 		
-			
 	return loaded_automation_points
 
 func value_to_normalised(value: float, loaded_min_y: float, loaded_max_y: float, loaded_exponential: bool) -> float:
@@ -241,3 +291,10 @@ func _on_midi_track_select_item_selected(index: int) -> void:
 	var brk = track["brk"]
 	automation_loaded.emit(brk)
 	automation_points = brk
+
+
+func _on_set_scale_item_selected(index: int) -> void:
+	if index == 0:
+		scale_y_values = true
+	else:
+		scale_y_values = false

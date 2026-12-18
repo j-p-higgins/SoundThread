@@ -256,6 +256,7 @@ script = ExtResource("7_7tc6s")
 metadata/_tab_index = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Text Editor"]
+custom_minimum_size = Vector2(786, 564)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -277,36 +278,62 @@ theme_override_constants/margin_right = 12
 script = ExtResource("8_r8yjv")
 metadata/_tab_index = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/File"]
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/File"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/File/CenterContainer"]
+custom_minimum_size = Vector2(786, 564)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/File/VBoxContainer"]
+[node name="Label" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Import"
 
-[node name="ErrorLabel" type="Label" parent="TabContainer/File/VBoxContainer"]
+[node name="SetScale" type="OptionButton" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Scale Values"
+popup/item_0/id = 0
+popup/item_1/text = "Clip Values"
+popup/item_1/id = 1
+
+[node name="ImportSliderContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="ImportOptionsContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+columns = 2
+
+[node name="ErrorLabel" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
 text = "Error: No automation data found in file"
 
-[node name="MIDITrackSelect" type="ItemList" parent="TabContainer/File/VBoxContainer"]
+[node name="MIDITrackSelect" type="ItemList" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
 auto_height = true
 
-[node name="LoadButton" type="Button" parent="TabContainer/File/VBoxContainer"]
+[node name="LoadButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Import Automation File"
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/File/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 
-[node name="Label2" type="Label" parent="TabContainer/File/VBoxContainer"]
+[node name="Label2" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Export"
 
-[node name="SaveButton" type="Button" parent="TabContainer/File/VBoxContainer"]
+[node name="SaveButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Export Automation File"
 
@@ -452,9 +479,10 @@ fit_content = true
 [connection signal="item_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer/SoundFileSelector" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_sound_file_selector_item_selected"]
 [connection signal="pressed" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/GenerateAutomation" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_generate_automation_pressed"]
 [connection signal="file_selected" from="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFile" to="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" method="_on_load_sound_file_file_selected"]
-[connection signal="item_selected" from="TabContainer/File/VBoxContainer/MIDITrackSelect" to="TabContainer/File" method="_on_midi_track_select_item_selected"]
-[connection signal="pressed" from="TabContainer/File/VBoxContainer/LoadButton" to="TabContainer/File" method="_on_load_button_pressed"]
-[connection signal="pressed" from="TabContainer/File/VBoxContainer/SaveButton" to="TabContainer/File" method="_on_save_button_pressed"]
+[connection signal="item_selected" from="TabContainer/File/CenterContainer/VBoxContainer/SetScale" to="TabContainer/File" method="_on_set_scale_item_selected"]
+[connection signal="item_selected" from="TabContainer/File/CenterContainer/VBoxContainer/MIDITrackSelect" to="TabContainer/File" method="_on_midi_track_select_item_selected"]
+[connection signal="pressed" from="TabContainer/File/CenterContainer/VBoxContainer/LoadButton" to="TabContainer/File" method="_on_load_button_pressed"]
+[connection signal="pressed" from="TabContainer/File/CenterContainer/VBoxContainer/SaveButton" to="TabContainer/File" method="_on_save_button_pressed"]
 [connection signal="file_selected" from="TabContainer/File/SaveDialog" to="TabContainer/File" method="_on_save_dialog_file_selected"]
 [connection signal="file_selected" from="TabContainer/File/LoadDialog" to="TabContainer/File" method="_on_load_dialog_file_selected"]
 [connection signal="meta_clicked" from="TabContainer/?/ScrollContainer/VBoxContainer/VisualEditorHelp" to="TabContainer/?" method="_on_visual_editor_help_meta_clicked"]

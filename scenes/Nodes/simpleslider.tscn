@@ -3,13 +3,15 @@
 [ext_resource type="Script" uid="uid://uk46g81outlb" path="res://scenes/Nodes/simpleslider.gd" id="1_s28cg"]
 
 [node name="SimpleSlider" type="HSplitContainer"]
-custom_minimum_size = Vector2(270, 0)
+custom_minimum_size = Vector2(260, 0)
+offset_right = 260.0
+offset_bottom = 27.0
 split_offset = 230
 dragging_enabled = false
 script = ExtResource("1_s28cg")
 
 [node name="HSlider" type="HSlider" parent="."]
-custom_minimum_size = Vector2(0, 23)
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 size_flags_vertical = 1
 value = 10.0

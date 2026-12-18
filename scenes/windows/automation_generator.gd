@@ -71,7 +71,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				cycles_label.text = "Cycle Count:"
 				phase_label.text = "Starting Phase:"
 				min_label.text = "Minimum Value:"
-				max_label.text = "Maxium Value:"
+				max_label.text = "Maximum Value:"
 				pw_label.text = "Pulse Width:"
 				
 				cycles_slider.min_value = 0.1
@@ -140,7 +140,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				var smoothness_slider = value_slider.instantiate()
 				
 				min_label.text = "Minimum Value:"
-				max_label.text = "Maxium Value:"
+				max_label.text = "Maximum Value:"
 				amount_label.text = "Random Count:"
 				smoothness_label.text = "Smoothness:"
 				
@@ -186,7 +186,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				var rate_slider = value_slider.instantiate()
 				
 				min_label.text = "Minimum Value:"
-				max_label.text = "Maxium Value:"
+				max_label.text = "Maximum Value:"
 				rate_label.text = "Chaos Rate:"
 				
 				min_slider.min_value = min_y
@@ -228,7 +228,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 				var step_size_slider = value_slider.instantiate()
 				
 				min_label.text = "Minimum Value:"
-				max_label.text = "Maxium Value:"
+				max_label.text = "Maximum Value:"
 				step_count_label.text = "Step Count:"
 				step_size_label.text = "Step Size (%):"
 				
@@ -272,7 +272,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 			var max_slider = value_slider.instantiate()
 			
 			min_label.text = "Minimum Value:"
-			max_label.text = "Maxium Value:"
+			max_label.text = "Maximum Value:"
 
 			
 			min_slider.min_value = min_y
@@ -307,7 +307,7 @@ func _on_generator_type_item_selected(index: int) -> void:
 			var max_slider = value_slider.instantiate()
 			
 			min_label.text = "Minimum Value:"
-			max_label.text = "Maxium Value:"
+			max_label.text = "Maximum Value:"
 			
 			min_slider.min_value = min_y
 			min_slider.max_value = max_y

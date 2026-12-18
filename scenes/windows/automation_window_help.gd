@@ -20,7 +20,7 @@ func setup_help_window() -> void:
 	
 	text_editor_help_label.text = "The text editor provides a way to precisely enter and edit all automation values. The + button adds a new automation point between the current automation value and the next one and the x button removes the current automation point. Values entered must be within the range shown at the top of the window."
 	
-	file_help_label.text = "The file tab allows for saving and loading automation data. Automation data saved from within SoundThread can be loaded into any other automation window and the values will be scaled to the appropriate range for that parameter. The file tab also accepts uploading brk files not made in SoundThread and SoundThread will do its best to interpret the data in that file into a format useable for this parameter."
+	file_help_label.text = "The file tab allows for saving and loading automation data. Automation data saved from within SoundThread can be loaded into any other automation window and the values can be scaled to the appropriate range for that parameter. The file tab also accepts uploading brk files not made in SoundThread and SoundThread will do its best to interpret the data in that file into a format useable for this parameter. When importing data, you have the option to either scale automation data from the file to the range specified for this parameter or to clip the values. Clipped values will retain the exact automation values within the original automation file unless they go outside the specified range for the parameter."
 
 
 func _on_visual_editor_help_meta_clicked(meta: Variant) -> void:
