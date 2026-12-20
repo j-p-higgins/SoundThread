@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cp5uwxjskqgr7"]
+[gd_scene format=3 uid="uid://cp5uwxjskqgr7"]
 
 [ext_resource type="Script" uid="uid://bkte84glywsny" path="res://scenes/main/scripts/help_window.gd" id="1_ro77y"]
 [ext_resource type="Script" uid="uid://c503vew41pw80" path="res://scenes/main/scripts/color_rect_theme_invert.gd" id="2_5iwbo"]
 
-[node name="HelpWindow" type="Window"]
+[node name="HelpWindow" type="Window" unique_id=702887353]
 auto_translate_mode = 1
 initial_position = 2
 size = Vector2i(600, 500)
@@ -11,13 +11,13 @@ visible = false
 unresizable = true
 script = ExtResource("1_ro77y")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=74185554]
 offset_right = 604.0
 offset_bottom = 506.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("2_5iwbo")
 
-[node name="HelpTitle" type="Label" parent="."]
+[node name="HelpTitle" type="Label" parent="." unique_id=510731847]
 offset_left = 12.0
 offset_top = 14.0
 offset_right = 588.0
@@ -25,14 +25,14 @@ offset_bottom = 45.0
 theme_override_font_sizes/font_size = 25
 text = "Node Name goes here"
 
-[node name="HelpText" type="RichTextLabel" parent="."]
+[node name="HelpText" type="RichTextLabel" parent="." unique_id=727478964]
 offset_left = 12.0
 offset_top = 58.0
 offset_right = 588.0
 offset_bottom = 482.0
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Help Text goes in here"
 

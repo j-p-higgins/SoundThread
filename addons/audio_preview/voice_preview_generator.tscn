@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://c2fo50owdhh06"]
+[gd_scene format=3 uid="uid://c2fo50owdhh06"]
 
 [ext_resource type="Script" uid="uid://cu8eg4agw08xs" path="res://addons/audio_preview/voice_preview_generator.gd" id="1_yf83h"]
 
-[node name="VoicePreviewGenerator" type="Node"]
+[node name="VoicePreviewGenerator" type="Node" unique_id=1288876029]
 script = ExtResource("1_yf83h")

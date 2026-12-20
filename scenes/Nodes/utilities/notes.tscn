@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cyoj8c0wdbp36"]
+[gd_scene format=3 uid="uid://cyoj8c0wdbp36"]
 
 [ext_resource type="Script" uid="uid://cdbx1dt3ohqte" path="res://scenes/Nodes/node_logic.gd" id="1_tyh4w"]
 
-[node name="notes" type="GraphNode"]
+[node name="notes" type="GraphNode" unique_id=403728860]
 offset_left = 1042.0
 offset_top = 32.0
 offset_right = 1425.0
@@ -23,9 +23,8 @@ metadata/command = "notes"
 metadata/utility = true
 metadata/input = false
 
-[node name="CodeEdit" type="CodeEdit" parent="."]
+[node name="CodeEdit" type="CodeEdit" parent="." unique_id=738336893]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 wrap_mode = 1
-delimiter_strings = Array[String](["\" \"", "' '"])

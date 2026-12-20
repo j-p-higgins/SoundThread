@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bvsb3gn3dmrw1"]
+[gd_scene format=3 uid="uid://bvsb3gn3dmrw1"]
 
 [ext_resource type="Script" uid="uid://cy8x5wubj2kr6" path="res://scenes/Nodes/notes_to_hz.gd" id="1_crv77"]
 [ext_resource type="FontFile" uid="uid://bfnlymfdfb0e7" path="res://theme/BravuraText_SoundThread.otf" id="2_e08fm"]
 
-[node name="note_to_hz" type="GraphNode"]
+[node name="note_to_hz" type="GraphNode" unique_id=52320815]
 offset_left = 1528.0
 offset_top = 31.0
 offset_right = 1911.0
@@ -42,7 +42,7 @@ metadata/command = "note_to_hz"
 metadata/utility = true
 metadata/input = false
 
-[node name="Note" type="ItemList" parent="."]
+[node name="Note" type="ItemList" parent="." unique_id=1998294078]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 allow_search = false
@@ -60,7 +60,7 @@ item_4/text = "E"
 item_5/text = "F"
 item_6/text = "G"
 
-[node name="Accidental" type="ItemList" parent="."]
+[node name="Accidental" type="ItemList" parent="." unique_id=2020025110]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_e08fm")
@@ -80,7 +80,7 @@ item_4/text = ""
 item_5/text = ""
 item_6/text = ""
 
-[node name="FreqOutput" type="CodeEdit" parent="."]
+[node name="FreqOutput" type="CodeEdit" parent="." unique_id=322019028]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3

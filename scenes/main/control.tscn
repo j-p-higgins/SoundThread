@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bcs87y7ptx3ke"]
+[gd_scene format=3 uid="uid://bcs87y7ptx3ke"]
 
 [ext_resource type="Script" uid="uid://bdlfvuljckmu1" path="res://scenes/main/scripts/control.gd" id="1_2f0aq"]
 [ext_resource type="Script" uid="uid://l2yejnjysupr" path="res://scenes/main/scripts/graph_edit.gd" id="2_3ioqo"]
@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://b6r7k326k3vif" path="res://scenes/Nodes/check_for_updates.gd" id="7_1kc3g"]
 [ext_resource type="PackedScene" uid="uid://c1a6elrpk4eks" path="res://scenes/main/settings.tscn" id="8_16l5g"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=678825772]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2f0aq")
 
-[node name="GraphEdit" type="GraphEdit" parent="."]
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1666557146]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -33,7 +33,7 @@ offset_top = 32.0
 right_disconnects = true
 script = ExtResource("2_3ioqo")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=1722506957]
 layout_mode = 0
 offset_left = 301.0
 offset_top = 44.0
@@ -42,7 +42,7 @@ offset_bottom = 71.0
 tooltip_text = "Explore available processes (Ctrl/Cmd + E)"
 icon = ExtResource("3_4na11")
 
-[node name="UndoButton" type="Button" parent="."]
+[node name="UndoButton" type="Button" parent="." unique_id=1305279140]
 layout_mode = 0
 offset_left = 329.0
 offset_top = 44.0
@@ -51,7 +51,7 @@ offset_bottom = 71.0
 tooltip_text = "Undo (ctrl/cmd + z)"
 icon = ExtResource("4_c1dxk")
 
-[node name="RedoButton" type="Button" parent="."]
+[node name="RedoButton" type="Button" parent="." unique_id=2137153978]
 layout_mode = 0
 offset_left = 357.0
 offset_top = 44.0
@@ -60,17 +60,17 @@ offset_bottom = 71.0
 tooltip_text = "Redo (ctrl/cmd + y)"
 icon = ExtResource("5_yxbua")
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=2035815693]
 title = "Open a Directory"
 ok_button_text = "Select Current Folder"
 file_mode = 2
 access = 2
 use_native_dialog = true
 
-[node name="mainmenu" parent="." groups=["popup_windows"] instance=ExtResource("3_dtf4o")]
+[node name="mainmenu" parent="." unique_id=2001316278 groups=["popup_windows"] instance=ExtResource("3_dtf4o")]
 visible = false
 
-[node name="NoLocationPopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="NoLocationPopup" type="Window" parent="." unique_id=519212352 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "Wrong File Type"
 initial_position = 2
@@ -82,13 +82,13 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="NoLocationPopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="NoLocationPopup" unique_id=2110528785 groups=["invertable_background"]]
 offset_right = 459.0
 offset_bottom = 514.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="TextureRect" type="TextureRect" parent="NoLocationPopup"]
+[node name="TextureRect" type="TextureRect" parent="NoLocationPopup" unique_id=101025174]
 offset_left = -6.0
 offset_top = 16.0
 offset_right = 378.0
@@ -97,7 +97,7 @@ texture = ExtResource("4_3ioqo")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="RichTextLabel" type="RichTextLabel" parent="NoLocationPopup"]
+[node name="RichTextLabel" type="RichTextLabel" parent="NoLocationPopup" unique_id=275276744]
 offset_left = 16.0
 offset_top = 73.0
 offset_right = 435.0
@@ -116,14 +116,14 @@ SoundThread will remember this but you can always change it later in Settings.
 If this is your first time using SoundThread you can find some getting started tutorials in the Help tab in the top menu."
 scroll_active = false
 
-[node name="OkButton" type="Button" parent="NoLocationPopup"]
+[node name="OkButton" type="Button" parent="NoLocationPopup" unique_id=1847764749]
 offset_left = -7.0
 offset_top = 469.0
 offset_right = 457.0
 offset_bottom = 500.0
 text = "Click to locate _cdprogs"
 
-[node name="NoInputPopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="NoInputPopup" type="Window" parent="." unique_id=1700247792 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "No Input Selected"
 initial_position = 2
@@ -135,13 +135,13 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="NoInputPopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="NoInputPopup" unique_id=431280016 groups=["invertable_background"]]
 offset_right = 506.0
 offset_bottom = 421.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="NoInputPopup"]
+[node name="Label" type="Label" parent="NoInputPopup" unique_id=1147888145]
 offset_left = 14.0
 offset_top = 7.0
 offset_right = 363.0
@@ -154,14 +154,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="OkButton2" type="Button" parent="NoInputPopup"]
+[node name="OkButton2" type="Button" parent="NoInputPopup" unique_id=2090873078]
 offset_left = -10.0
 offset_top = 110.0
 offset_right = 390.0
 offset_bottom = 141.0
 text = "Ok"
 
-[node name="WrongFolderPopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="WrongFolderPopup" type="Window" parent="." unique_id=1250991650 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "No Input Selected"
 initial_position = 2
@@ -173,13 +173,13 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="WrongFolderPopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="WrongFolderPopup" unique_id=1581654025 groups=["invertable_background"]]
 offset_right = 506.0
 offset_bottom = 421.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="WrongFolderPopup"]
+[node name="Label" type="Label" parent="WrongFolderPopup" unique_id=1680561497]
 offset_left = 14.0
 offset_top = 13.0
 offset_right = 363.0
@@ -193,21 +193,21 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="SelectFolderButton" type="Button" parent="WrongFolderPopup"]
+[node name="SelectFolderButton" type="Button" parent="WrongFolderPopup" unique_id=976835498]
 offset_left = -2.0
 offset_top = 221.0
 offset_right = 190.0
 offset_bottom = 252.0
 text = "Select New Folder"
 
-[node name="UseAnywayButton" type="Button" parent="WrongFolderPopup"]
+[node name="UseAnywayButton" type="Button" parent="WrongFolderPopup" unique_id=723038602]
 offset_left = 190.0
 offset_top = 221.0
 offset_right = 382.0
 offset_bottom = 252.0
 text = "Use Anyway"
 
-[node name="AudioDevicePopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="AudioDevicePopup" type="Window" parent="." unique_id=2138497469 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "Audio Device Not Available"
 initial_position = 2
@@ -218,13 +218,13 @@ exclusive = true
 unresizable = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="AudioDevicePopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="AudioDevicePopup" unique_id=2099101554 groups=["invertable_background"]]
 offset_right = 506.0
 offset_bottom = 421.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="AudioDevicePopup"]
+[node name="Label" type="Label" parent="AudioDevicePopup" unique_id=1018674847]
 offset_left = 14.0
 offset_top = 7.0
 offset_right = 363.0
@@ -234,14 +234,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="OpenAudioSettings" type="Button" parent="AudioDevicePopup"]
+[node name="OpenAudioSettings" type="Button" parent="AudioDevicePopup" unique_id=950239153]
 offset_left = -2.0
 offset_top = 110.0
 offset_right = 382.0
 offset_bottom = 141.0
 text = "Open Audio Settings"
 
-[node name="MultipleConnectionsPopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="MultipleConnectionsPopup" type="Window" parent="." unique_id=1785361538 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "No Input Selected"
 initial_position = 2
@@ -253,13 +253,13 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="MultipleConnectionsPopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="MultipleConnectionsPopup" unique_id=1329272661 groups=["invertable_background"]]
 offset_right = 506.0
 offset_bottom = 421.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="MultipleConnectionsPopup"]
+[node name="Label" type="Label" parent="MultipleConnectionsPopup" unique_id=1261558669]
 offset_left = 14.0
 offset_top = 10.0
 offset_right = 363.0
@@ -271,21 +271,21 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="OkButton3" type="Button" parent="MultipleConnectionsPopup"]
+[node name="OkButton3" type="Button" parent="MultipleConnectionsPopup" unique_id=858800755]
 offset_left = -10.0
 offset_top = 128.0
 offset_right = 389.0
 offset_bottom = 159.0
 text = "Ok"
 
-[node name="CdpLocationDialog" type="FileDialog" parent="."]
+[node name="CdpLocationDialog" type="FileDialog" parent="." unique_id=872572962]
 title = "Open a Directory"
 ok_button_text = "Select Current Folder"
 file_mode = 2
 access = 2
 use_native_dialog = true
 
-[node name="Console" type="Window" parent="." groups=["popup_windows"]]
+[node name="Console" type="Window" parent="." unique_id=1190364810 groups=["popup_windows"]]
 title = "Generating Output"
 initial_position = 5
 size = Vector2i(600, 400)
@@ -294,13 +294,13 @@ unresizable = true
 always_on_top = true
 script = ExtResource("5_fbaj0")
 
-[node name="Panel" type="Panel" parent="Console"]
+[node name="Panel" type="Panel" parent="Console" unique_id=1865689437]
 offset_left = 10.0
 offset_top = 8.0
 offset_right = 590.0
 offset_bottom = 344.0
 
-[node name="ConsoleOutput" type="RichTextLabel" parent="Console"]
+[node name="ConsoleOutput" type="RichTextLabel" parent="Console" unique_id=1488123511]
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 588.0
@@ -308,14 +308,14 @@ offset_bottom = 344.0
 focus_mode = 2
 selection_enabled = true
 
-[node name="ConsoleOpenFolder" type="Button" parent="Console"]
+[node name="ConsoleOpenFolder" type="Button" parent="Console" unique_id=1201671769]
 offset_left = 308.0
 offset_top = 352.0
 offset_right = 588.0
 offset_bottom = 393.0
 text = "Open Output Folder"
 
-[node name="KillProcess" type="Button" parent="Console"]
+[node name="KillProcess" type="Button" parent="Console" unique_id=559766914]
 offset_left = 12.0
 offset_top = 352.0
 offset_right = 292.0
@@ -323,14 +323,14 @@ offset_bottom = 393.0
 disabled = true
 text = "Stop Running Thread"
 
-[node name="ConsoleRightClick" type="PopupMenu" parent="Console"]
+[node name="ConsoleRightClick" type="PopupMenu" parent="Console" unique_id=1551827102]
 item_count = 2
 item_0/text = "Select All"
 item_0/id = 0
 item_1/text = "Copy"
 item_1/id = 1
 
-[node name="MenuBarBackground" type="ColorRect" parent="."]
+[node name="MenuBarBackground" type="ColorRect" parent="." unique_id=1203235780]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -338,7 +338,7 @@ offset_bottom = 35.0
 grow_horizontal = 2
 color = Color(0.93408, 0.93408, 0.93408, 1)
 
-[node name="MenuBar" type="MenuBar" parent="."]
+[node name="MenuBar" type="MenuBar" parent="." unique_id=38191124]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -350,7 +350,7 @@ grow_horizontal = 2
 flat = true
 prefer_global_menu = false
 
-[node name="FileButton" type="PopupMenu" parent="MenuBar"]
+[node name="FileButton" type="PopupMenu" parent="MenuBar" unique_id=592748741]
 title = "File"
 item_count = 4
 item_0/text = "New Thread"
@@ -362,7 +362,7 @@ item_2/id = 0
 item_3/text = "Load Thread"
 item_3/id = 1
 
-[node name="SettingsButton" type="PopupMenu" parent="MenuBar"]
+[node name="SettingsButton" type="PopupMenu" parent="MenuBar" unique_id=993596916]
 title = "Settings"
 item_count = 3
 item_0/text = "SoundThread Settings"
@@ -372,7 +372,7 @@ item_1/id = 1
 item_2/text = "Open the Console"
 item_2/id = 2
 
-[node name="HelpButton" type="PopupMenu" parent="MenuBar"]
+[node name="HelpButton" type="PopupMenu" parent="MenuBar" unique_id=1461112490]
 auto_translate_mode = 1
 title = "Help"
 item_count = 17
@@ -414,20 +414,20 @@ item_15/id = 10
 item_16/text = "Report a Bug"
 item_16/id = 11
 
-[node name="About" type="PopupMenu" parent="MenuBar"]
+[node name="About" type="PopupMenu" parent="MenuBar" unique_id=1729824055]
 item_count = 1
 item_0/id = 0
 item_0/disabled = true
 script = ExtResource("5_yf4wl")
 
-[node name="SaveDialog" type="FileDialog" parent="."]
+[node name="SaveDialog" type="FileDialog" parent="." unique_id=91957225]
 use_native_dialog = true
 
-[node name="LoadDialog" type="FileDialog" parent="."]
+[node name="LoadDialog" type="FileDialog" parent="." unique_id=110048193]
 auto_translate_mode = 1
 use_native_dialog = true
 
-[node name="SaveChangesPopup" type="Window" parent="." groups=["popup_windows"]]
+[node name="SaveChangesPopup" type="Window" parent="." unique_id=166159186 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "No Input Selected"
 initial_position = 2
@@ -439,13 +439,13 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="SaveChangesPopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="SaveChangesPopup" unique_id=2138021924 groups=["invertable_background"]]
 offset_right = 369.0
 offset_bottom = 114.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="SaveChangesPopup"]
+[node name="Label" type="Label" parent="SaveChangesPopup" unique_id=1446946636]
 offset_left = -1.0
 offset_top = 21.0
 offset_right = 348.0
@@ -455,66 +455,66 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="SaveChanges" type="Button" parent="SaveChangesPopup"]
+[node name="SaveChanges" type="Button" parent="SaveChangesPopup" unique_id=82552990]
 offset_top = 70.0
 offset_right = 117.0
 offset_bottom = 100.0
 text = "Save"
 
-[node name="DontSaveChanges" type="Button" parent="SaveChangesPopup"]
+[node name="DontSaveChanges" type="Button" parent="SaveChangesPopup" unique_id=1178328719]
 offset_left = 117.0
 offset_top = 70.0
 offset_right = 234.0
 offset_bottom = 100.0
 text = "Don't Save"
 
-[node name="CancelChanges" type="Button" parent="SaveChangesPopup"]
+[node name="CancelChanges" type="Button" parent="SaveChangesPopup" unique_id=150323747]
 offset_left = 234.0
 offset_top = 70.0
 offset_right = 351.0
 offset_bottom = 100.0
 text = "Cancel"
 
-[node name="AudioSettings" parent="." groups=["popup_windows"] instance=ExtResource("5_dtf4o")]
+[node name="AudioSettings" parent="." unique_id=1042390691 groups=["popup_windows"] instance=ExtResource("5_dtf4o")]
 visible = false
 
-[node name="SearchMenu" type="PopupPanel" parent="." groups=["popup_windows"]]
+[node name="SearchMenu" type="PopupPanel" parent="." unique_id=1758385205 groups=["popup_windows"]]
 auto_translate_mode = 1
 position = Vector2i(100, 100)
 size = Vector2i(600, 77)
 script = ExtResource("6_fyarh")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SearchMenu"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SearchMenu" unique_id=1900529579]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 596.0
 offset_bottom = 73.0
 
-[node name="ReplaceLabel" type="Label" parent="SearchMenu/VBoxContainer"]
+[node name="ReplaceLabel" type="Label" parent="SearchMenu/VBoxContainer" unique_id=1483350899]
 layout_mode = 2
 text = "Replace"
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="SearchBar" type="LineEdit" parent="SearchMenu/VBoxContainer"]
+[node name="SearchBar" type="LineEdit" parent="SearchMenu/VBoxContainer" unique_id=555794460]
 layout_mode = 2
 placeholder_text = "Type to search"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="SearchMenu/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="SearchMenu/VBoxContainer" unique_id=1276679712]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="ItemContainer" type="VBoxContainer" parent="SearchMenu/VBoxContainer/ScrollContainer"]
+[node name="ItemContainer" type="VBoxContainer" parent="SearchMenu/VBoxContainer/ScrollContainer" unique_id=1906297854]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CheckForUpdates" type="HTTPRequest" parent="."]
+[node name="CheckForUpdates" type="HTTPRequest" parent="." unique_id=1461960882]
 script = ExtResource("7_1kc3g")
 
-[node name="UpdatePopup" type="Window" parent="CheckForUpdates" groups=["popup_windows"]]
+[node name="UpdatePopup" type="Window" parent="CheckForUpdates" unique_id=458415380 groups=["popup_windows"]]
 auto_translate_mode = 1
 title = "New Update Available"
 initial_position = 2
@@ -525,13 +525,13 @@ exclusive = true
 unresizable = true
 popup_window = true
 
-[node name="ColorRect" type="ColorRect" parent="CheckForUpdates/UpdatePopup" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="CheckForUpdates/UpdatePopup" unique_id=966120871 groups=["invertable_background"]]
 offset_right = 398.0
 offset_bottom = 313.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="Label" type="Label" parent="CheckForUpdates/UpdatePopup"]
+[node name="Label" type="Label" parent="CheckForUpdates/UpdatePopup" unique_id=342395212]
 offset_left = 14.0
 offset_top = 6.0
 offset_right = 366.0
@@ -541,14 +541,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="OpenAudioSettings" type="Button" parent="CheckForUpdates/UpdatePopup"]
+[node name="OpenAudioSettings" type="Button" parent="CheckForUpdates/UpdatePopup" unique_id=2046305970]
 offset_left = -2.0
 offset_top = 270.0
 offset_right = 382.0
 offset_bottom = 301.0
 text = "Get the update"
 
-[node name="UpdateNotes" type="RichTextLabel" parent="CheckForUpdates/UpdatePopup"]
+[node name="UpdateNotes" type="RichTextLabel" parent="CheckForUpdates/UpdatePopup" unique_id=509917259]
 offset_left = 6.0
 offset_top = 62.0
 offset_right = 374.0
@@ -556,10 +556,10 @@ offset_bottom = 262.0
 bbcode_enabled = true
 text = "Update details:"
 
-[node name="Settings" parent="." groups=["popup_windows"] instance=ExtResource("8_16l5g")]
+[node name="Settings" parent="." unique_id=1665276748 groups=["popup_windows"] instance=ExtResource("8_16l5g")]
 visible = false
 
-[node name="ProgressWindow" type="Window" parent="." groups=["popup_windows"]]
+[node name="ProgressWindow" type="Window" parent="." unique_id=882375709 groups=["popup_windows"]]
 initial_position = 2
 size = Vector2i(600, 110)
 visible = false
@@ -567,20 +567,20 @@ transient = true
 exclusive = true
 borderless = true
 
-[node name="ColorRect" type="ColorRect" parent="ProgressWindow" groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="ProgressWindow" unique_id=31630973 groups=["invertable_background"]]
 offset_right = 613.0
 offset_bottom = 121.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("4_mg8al")
 
-[node name="ProgressBar" type="ProgressBar" parent="ProgressWindow"]
+[node name="ProgressBar" type="ProgressBar" parent="ProgressWindow" unique_id=324792711]
 offset_left = 10.0
 offset_top = 11.0
 offset_right = 590.0
 offset_bottom = 51.0
 show_percentage = false
 
-[node name="ProgressLabel" type="Label" parent="ProgressWindow"]
+[node name="ProgressLabel" type="Label" parent="ProgressWindow" unique_id=969842702]
 offset_left = 10.0
 offset_top = 11.0
 offset_right = 590.0
@@ -590,14 +590,14 @@ vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="KillProcess2" type="Button" parent="ProgressWindow"]
+[node name="KillProcess2" type="Button" parent="ProgressWindow" unique_id=1945481133]
 offset_left = 8.0
 offset_top = 59.0
 offset_right = 592.0
 offset_bottom = 100.0
 text = "Stop Running Thread"
 
-[node name="FFTSizeLabel" type="Label" parent="."]
+[node name="FFTSizeLabel" type="Label" parent="." unique_id=1610673853]
 layout_mode = 0
 offset_left = 393.0
 offset_top = 48.0
@@ -605,7 +605,7 @@ offset_right = 465.0
 offset_bottom = 67.0
 text = "FFT Size:"
 
-[node name="FFTSize" type="OptionButton" parent="."]
+[node name="FFTSize" type="OptionButton" parent="." unique_id=168740804]
 layout_mode = 0
 offset_left = 470.0
 offset_top = 45.0
@@ -642,7 +642,7 @@ popup/item_12/id = 12
 popup/item_13/text = "16380"
 popup/item_13/id = 13
 
-[node name="FFTOverlapLabel" type="Label" parent="."]
+[node name="FFTOverlapLabel" type="Label" parent="." unique_id=1858589538]
 layout_mode = 0
 offset_left = 562.0
 offset_top = 48.0
@@ -650,7 +650,7 @@ offset_right = 662.0
 offset_bottom = 67.0
 text = "FFT Overlap:"
 
-[node name="FFTOverlap" type="OptionButton" parent="."]
+[node name="FFTOverlap" type="OptionButton" parent="." unique_id=919560070]
 layout_mode = 0
 offset_left = 668.0
 offset_top = 45.0

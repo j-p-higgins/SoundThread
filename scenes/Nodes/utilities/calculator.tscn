@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3l60mjrsen1d"]
+[gd_scene format=3 uid="uid://c3l60mjrsen1d"]
 
 [ext_resource type="Script" uid="uid://catbcnplcacvv" path="res://scenes/Nodes/calculator.gd" id="1_gvrl8"]
 
-[node name="calculator" type="GraphNode"]
+[node name="calculator" type="GraphNode" unique_id=1434334726]
 offset_left = 2453.0
 offset_top = 33.0
 offset_right = 2836.0
@@ -77,152 +77,151 @@ metadata/command = "calculator"
 metadata/utility = true
 metadata/input = false
 
-[node name="Screen" type="CodeEdit" parent="."]
+[node name="Screen" type="CodeEdit" parent="." unique_id=1151975035]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 editable = false
-delimiter_strings = Array[String](["\" \"", "' '"])
 
-[node name="MarginContainer7" type="MarginContainer" parent="."]
+[node name="MarginContainer7" type="MarginContainer" parent="." unique_id=1234067430]
 layout_mode = 2
 theme_override_constants/margin_bottom = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1158730624]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer"]
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=292870255]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "("
 metadata/calc = "("
 
-[node name="Button2" type="Button" parent="HBoxContainer"]
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1604401150]
 layout_mode = 2
 size_flags_horizontal = 3
 text = ")"
 metadata/calc = ")"
 
-[node name="Button3" type="Button" parent="HBoxContainer"]
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=1112782126]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "C"
 metadata/calc = "clear"
 
-[node name="Button4" type="Button" parent="HBoxContainer"]
+[node name="Button4" type="Button" parent="HBoxContainer" unique_id=135607503]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "⌫"
 metadata/calc = "del"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="."]
+[node name="HBoxContainer5" type="HBoxContainer" parent="." unique_id=2060880785]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer5"]
+[node name="Button" type="Button" parent="HBoxContainer5" unique_id=1387040410]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "7"
 metadata/calc = "7"
 
-[node name="Button2" type="Button" parent="HBoxContainer5"]
+[node name="Button2" type="Button" parent="HBoxContainer5" unique_id=1532155318]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "8"
 metadata/calc = "8"
 
-[node name="Button3" type="Button" parent="HBoxContainer5"]
+[node name="Button3" type="Button" parent="HBoxContainer5" unique_id=1537108932]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "9"
 metadata/calc = "9"
 
-[node name="Button4" type="Button" parent="HBoxContainer5"]
+[node name="Button4" type="Button" parent="HBoxContainer5" unique_id=533147590]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "÷"
 metadata/calc = "/"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=22671662]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer2"]
+[node name="Button" type="Button" parent="HBoxContainer2" unique_id=1275151693]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "4"
 metadata/calc = "4"
 
-[node name="Button2" type="Button" parent="HBoxContainer2"]
+[node name="Button2" type="Button" parent="HBoxContainer2" unique_id=1123333670]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "5"
 metadata/calc = "5"
 
-[node name="Button3" type="Button" parent="HBoxContainer2"]
+[node name="Button3" type="Button" parent="HBoxContainer2" unique_id=569664638]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "6"
 metadata/calc = "6"
 
-[node name="Button4" type="Button" parent="HBoxContainer2"]
+[node name="Button4" type="Button" parent="HBoxContainer2" unique_id=1038365825]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "×"
 metadata/calc = "*"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="."]
+[node name="HBoxContainer3" type="HBoxContainer" parent="." unique_id=495532670]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer3"]
+[node name="Button" type="Button" parent="HBoxContainer3" unique_id=896910953]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1"
 metadata/calc = "1"
 
-[node name="Button2" type="Button" parent="HBoxContainer3"]
+[node name="Button2" type="Button" parent="HBoxContainer3" unique_id=1079740290]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "2"
 metadata/calc = "2"
 
-[node name="Button3" type="Button" parent="HBoxContainer3"]
+[node name="Button3" type="Button" parent="HBoxContainer3" unique_id=1681673522]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 metadata/calc = "3"
 
-[node name="Button4" type="Button" parent="HBoxContainer3"]
+[node name="Button4" type="Button" parent="HBoxContainer3" unique_id=235953259]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 metadata/calc = "-"
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="."]
+[node name="HBoxContainer4" type="HBoxContainer" parent="." unique_id=796194946]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="HBoxContainer4"]
+[node name="Button" type="Button" parent="HBoxContainer4" unique_id=431727807]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "0"
 metadata/calc = "0"
 
-[node name="Button2" type="Button" parent="HBoxContainer4"]
+[node name="Button2" type="Button" parent="HBoxContainer4" unique_id=1482735001]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "."
 metadata/calc = "."
 
-[node name="Button3" type="Button" parent="HBoxContainer4"]
+[node name="Button3" type="Button" parent="HBoxContainer4" unique_id=1444363228]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "="
 metadata/calc = "="
 
-[node name="Button4" type="Button" parent="HBoxContainer4"]
+[node name="Button4" type="Button" parent="HBoxContainer4" unique_id=1876331546]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "+"

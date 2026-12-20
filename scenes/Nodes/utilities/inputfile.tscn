@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b5206beyyhfvl"]
+[gd_scene format=3 uid="uid://b5206beyyhfvl"]
 
 [ext_resource type="Script" uid="uid://bifsyv5gxrddm" path="res://scenes/Nodes/inputfile.gd" id="1_bcco2"]
 [ext_resource type="PackedScene" uid="uid://csapiqka522fh" path="res://scenes/Nodes/audioplayer.tscn" id="2_xjpp1"]
 
-[node name="inputfile" type="GraphNode"]
+[node name="inputfile" type="GraphNode" unique_id=1067686104]
 offset_left = 21.0
 offset_top = 6.0
 offset_right = 449.0
@@ -32,10 +32,10 @@ script = ExtResource("1_bcco2")
 metadata/command = "inputfile"
 metadata/input = true
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1100854568]
 layout_mode = 2
 
-[node name="AudioPlayer" parent="." groups=["inputnode"] instance=ExtResource("2_xjpp1")]
+[node name="AudioPlayer" parent="." unique_id=1332559472 groups=["inputnode"] instance=ExtResource("2_xjpp1")]
 layout_mode = 2
 size_flags_horizontal = 4
 metadata/loadenable = true

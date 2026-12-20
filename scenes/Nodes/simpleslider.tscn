@@ -1,22 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://bwb84pu07jlio"]
+[gd_scene format=3 uid="uid://bwb84pu07jlio"]
 
 [ext_resource type="Script" uid="uid://uk46g81outlb" path="res://scenes/Nodes/simpleslider.gd" id="1_s28cg"]
 
-[node name="SimpleSlider" type="HSplitContainer"]
+[node name="SimpleSlider" type="HSplitContainer" unique_id=2092807307]
 custom_minimum_size = Vector2(260, 0)
 offset_right = 260.0
 offset_bottom = 27.0
-split_offset = 230
+split_offsets = PackedInt32Array(230)
 dragging_enabled = false
+split_offset = 230
 script = ExtResource("1_s28cg")
 
-[node name="HSlider" type="HSlider" parent="."]
+[node name="HSlider" type="HSlider" parent="." unique_id=1861482005]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 size_flags_vertical = 1
 value = 10.0
 
-[node name="LineEdit" type="LineEdit" parent="."]
+[node name="LineEdit" type="LineEdit" parent="." unique_id=857717405]
 layout_mode = 2
 text = "0.0"
 max_length = 5

@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4guh667l4mex"]
+[gd_scene format=3 uid="uid://b4guh667l4mex"]
 
 [ext_resource type="Script" uid="uid://cqwwhjwatkghf" path="res://scenes/Nodes/outputfile.gd" id="1_ah4r5"]
 [ext_resource type="PackedScene" uid="uid://csapiqka522fh" path="res://scenes/Nodes/audioplayer.tscn" id="2_pq06c"]
 
-[node name="outputfile" type="GraphNode"]
+[node name="outputfile" type="GraphNode" unique_id=1024345726]
 offset_left = 523.0
 offset_top = 6.0
 offset_right = 959.0
@@ -141,34 +141,34 @@ metadata/command = "outputfile"
 metadata/utility = true
 metadata/input = false
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1777590307]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="."]
+[node name="Label2" type="Label" parent="." unique_id=1964507641]
 layout_mode = 2
 text = "File Name:"
 
-[node name="MarginContainer5" type="MarginContainer" parent="."]
+[node name="MarginContainer5" type="MarginContainer" parent="." unique_id=1467143617]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="FileNameField" type="LineEdit" parent="." groups=["outputnode"]]
+[node name="FileNameField" type="LineEdit" parent="." unique_id=322180507 groups=["outputnode"]]
 layout_mode = 2
 tooltip_text = "Your output file name, cannot contain special characters"
 metadata/outputfunction = "filename"
 
-[node name="MarginContainer3" type="MarginContainer" parent="."]
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1861173649]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="RunProcess" type="Button" parent="." groups=["outputnode"]]
+[node name="RunProcess" type="Button" parent="." unique_id=1674282933 groups=["outputnode"]]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 tooltip_text = "Runs the CDP commands in the thread."
 text = "Run Thread"
 metadata/outputfunction = "runprocess"
 
-[node name="DeleteIntermediateFilesToggle" type="CheckButton" parent="." groups=["outputnode"]]
+[node name="DeleteIntermediateFilesToggle" type="CheckButton" parent="." unique_id=1481369718 groups=["outputnode"]]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 tooltip_text = "SoundThread makes a lot of files. When toggled on this deletes everything but the output file."
@@ -176,7 +176,7 @@ text = "Delete Intermediate Files"
 expand_icon = true
 metadata/outputfunction = "deleteintermediate"
 
-[node name="ReuseFolderToggle" type="CheckButton" parent="." groups=["outputnode"]]
+[node name="ReuseFolderToggle" type="CheckButton" parent="." unique_id=1491698835 groups=["outputnode"]]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 tooltip_text = "Stops you from being prompted for new folder each time you run a thread."
@@ -184,47 +184,47 @@ text = "Reuse Last Output Folder"
 expand_icon = true
 metadata/outputfunction = "reusefolder"
 
-[node name="OutputFolderMargin" type="MarginContainer" parent="."]
+[node name="OutputFolderMargin" type="MarginContainer" parent="." unique_id=917032982]
 layout_mode = 2
 theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 9
 
-[node name="OutputFolderLabel" type="Label" parent="OutputFolderMargin"]
+[node name="OutputFolderLabel" type="Label" parent="OutputFolderMargin" unique_id=741942039]
 layout_mode = 2
 size_flags_horizontal = 3
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="OpenOutputFolder" type="Button" parent="." groups=["outputnode"]]
+[node name="OpenOutputFolder" type="Button" parent="." unique_id=126436773 groups=["outputnode"]]
 custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 tooltip_text = "Opens the folder on your computer where the output file is saved."
 text = "Open Folder"
 metadata/outputfunction = "openfolder"
 
-[node name="MarginContainer2" type="MarginContainer" parent="."]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1845878650]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=253307696]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer"]
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=349440922]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Rendered Output File:"
 
-[node name="Autoplay" type="CheckButton" parent="HBoxContainer" groups=["outputnode"]]
+[node name="Autoplay" type="CheckButton" parent="HBoxContainer" unique_id=1426932239 groups=["outputnode"]]
 layout_mode = 2
 text = "Autoplay"
 
-[node name="MarginContainer4" type="MarginContainer" parent="."]
+[node name="MarginContainer4" type="MarginContainer" parent="." unique_id=725510869]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="AudioPlayer" parent="." groups=["outputnode"] instance=ExtResource("2_pq06c")]
+[node name="AudioPlayer" parent="." unique_id=316856133 groups=["outputnode"] instance=ExtResource("2_pq06c")]
 layout_mode = 2
 size_flags_horizontal = 4
 metadata/outputfunction = "audioplayer"

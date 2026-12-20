@@ -1,16 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://b0wdj8v6o0wq0"]
+[gd_scene format=3 uid="uid://b0wdj8v6o0wq0"]
 
 [ext_resource type="Script" uid="uid://bpg1x5ecvctqc" path="res://scenes/menu/explore_menu.gd" id="1_klgdb"]
 
-[node name="Window" type="Window"]
+[node name="Window" type="Window" unique_id=911129255]
 transparent_bg = true
+oversampling_override = 1.0
 size = Vector2i(690, 500)
 borderless = true
 transparent = true
 popup_window = true
 script = ExtResource("1_klgdb")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1379612250]
 layout_mode = 3
 anchor_right = 1.083
 anchor_bottom = 1.0
@@ -18,7 +19,7 @@ offset_right = -53.95
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="select_effect" type="TabContainer" parent="Control"]
+[node name="select_effect" type="TabContainer" parent="Control" unique_id=1544419361]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -33,551 +34,551 @@ grow_horizontal = 2
 grow_vertical = 2
 current_tab = 0
 
-[node name="Time Domain" type="TabContainer" parent="Control/select_effect"]
+[node name="Time Domain" type="TabContainer" parent="Control/select_effect" unique_id=1403436152]
 layout_mode = 2
 current_tab = 0
 metadata/_tab_index = 0
 
-[node name="Distort" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Distort" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=1511655123]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Distort"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Distort" unique_id=1607803833]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer" unique_id=1851188290]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="DistortContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer"]
+[node name="DistortContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer" unique_id=1147451117]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer/DistortContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer/DistortContainer" unique_id=1596502586]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Processes that modify and distort the waveshape of a sound. Many of these distortions find points where the sound crosses zero twice (pseudo-wavecycles) and applies modifications to each wavecycle individually."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer/DistortContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Distort/MarginContainer/ScrollContainer/DistortContainer" unique_id=818826238]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Extend" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Extend" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=331450611]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Extend"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Extend" unique_id=1693744022]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer" unique_id=723632095]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="ExtendContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer"]
+[node name="ExtendContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer" unique_id=813851989]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer/ExtendContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer/ExtendContainer" unique_id=190793962]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Processes adjust the length of a sound through some form of repetition. Many of these processes invovle some aspect of randomness and so running them multiple times will yeild different results."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer/ExtendContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Extend/MarginContainer/ScrollContainer/ExtendContainer" unique_id=788313113]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Filter" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Filter" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=1308473000]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Filter"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Filter" unique_id=1800633144]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer" unique_id=734941670]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="FilterContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer"]
+[node name="FilterContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer" unique_id=35756293]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer/FilterContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer/FilterContainer" unique_id=223300270]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Filters remove some frequencies from a sound while emphasising others. Many of these processes are filter banks which contain multiple bandpass filters. These can 'tune' a sound by emphasising specified frequencies."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer/FilterContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Filter/MarginContainer/ScrollContainer/FilterContainer" unique_id=379582148]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Granulate" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Granulate" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=1444243890]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Granulate"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Granulate" unique_id=1816094023]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer" unique_id=1269029627]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="GranulateContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer"]
+[node name="GranulateContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer" unique_id=91619509]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer/GranulateContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer/GranulateContainer" unique_id=1306458436]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Processes that split sounds into tiny chunks (grains) and processes each grain individually, Depending on how grains are processed, ordered and layerd many different effects can be achieved. "
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer/GranulateContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Granulate/MarginContainer/ScrollContainer/GranulateContainer" unique_id=998075555]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Misc" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Misc" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=881070679]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Misc"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Misc" unique_id=1014039109]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer" unique_id=532139943]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="MiscContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer"]
+[node name="MiscContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer" unique_id=774189897]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer/MiscContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer/MiscContainer" unique_id=476416086]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These time domain processes do not fit neatly into other categories. Many of these are utilities for editing a soundfile however, several are also transformation processes that manipulate the audio in unique ways."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer/MiscContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Misc/MarginContainer/ScrollContainer/MiscContainer" unique_id=517929531]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Reverb and Delay" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Reverb and Delay" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=1745724718]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Reverb and Delay"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Reverb and Delay" unique_id=552462568]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer" unique_id=647836720]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="ReverbContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer"]
+[node name="ReverbContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer" unique_id=705088920]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer/ReverbContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer/ReverbContainer" unique_id=829359221]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes apply simple time-based effects to the sound such as reverb and delay. These are commonly used to emulate or give the impression of an acoustic space on a sound."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer/ReverbContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Reverb and Delay/MarginContainer/ScrollContainer/ReverbContainer" unique_id=668391104]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Synthesis" type="VBoxContainer" parent="Control/select_effect/Time Domain"]
+[node name="Synthesis" type="VBoxContainer" parent="Control/select_effect/Time Domain" unique_id=1237756226]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 6
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Synthesis"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Time Domain/Synthesis" unique_id=1608470806]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer" unique_id=829758907]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="SynthesisContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer"]
+[node name="SynthesisContainer" type="VBoxContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer" unique_id=1766509916]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer/SynthesisContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer/SynthesisContainer" unique_id=394669242]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Unlike the other nodes in SoundThread that all process sound, these processes synthesis sounds. These can be used as alternative sound sources but are also very useful as sound sources for testing out various other processes to get a feel for what they do."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer/SynthesisContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Time Domain/Synthesis/MarginContainer/ScrollContainer/SynthesisContainer" unique_id=439991570]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Frequency Domain" type="TabContainer" parent="Control/select_effect"]
+[node name="Frequency Domain" type="TabContainer" parent="Control/select_effect" unique_id=1545407458]
 visible = false
 layout_mode = 2
 current_tab = 5
 metadata/_tab_index = 1
 
-[node name="Convert" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Convert" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=1574271635]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Convert"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Convert" unique_id=1914012403]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer" unique_id=103527232]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCConvertContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer"]
+[node name="PVOCConvertContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer" unique_id=1076480805]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer/PVOCConvertContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer/PVOCConvertContainer" unique_id=868529746]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "To use the frequency domain processes you must first convert the sound using Analyse and then once you have processed the frequency domain data convert it back to audio again using Resynthesise. For more information on the frequency domain processes, see Help > Tutorials > Frequency Domain."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer/PVOCConvertContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Convert/MarginContainer/ScrollContainer/PVOCConvertContainer" unique_id=507091690]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Amplitude and Pitch" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Amplitude and Pitch" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=962383790]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch" unique_id=1622139180]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer" unique_id=1060734083]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCAmplitudePitchContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer"]
+[node name="PVOCAmplitudePitchContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer" unique_id=1643633477]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer/PVOCAmplitudePitchContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer/PVOCAmplitudePitchContainer" unique_id=1967334707]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes operate on frequency domain analysis data to alter the loudness and/or pitch of some or all of the sound."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer/PVOCAmplitudePitchContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Amplitude and Pitch/MarginContainer/ScrollContainer/PVOCAmplitudePitchContainer" unique_id=370904887]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Combine" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Combine" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=315387322]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Combine"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Combine" unique_id=1342387911]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer" unique_id=1427433501]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCCombineContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer"]
+[node name="PVOCCombineContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer" unique_id=1004743248]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer/PVOCCombineContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer/PVOCCombineContainer" unique_id=1123809675]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes take multiple inputs and combine them into one output. This is not mixing in the conventional sense, instead these processes can be used to morph between sounds or create hybrids of sounds."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer/PVOCCombineContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Combine/MarginContainer/ScrollContainer/PVOCCombineContainer" unique_id=759177828]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Formants" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Formants" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=1404832640]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Formants"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Formants" unique_id=1501435256]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer" unique_id=603308459]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCFormantsContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer"]
+[node name="PVOCFormantsContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer" unique_id=990167491]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer/PVOCFormantsContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer/PVOCFormantsContainer" unique_id=934520909]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes operate on frequency domain analysis data to manipulate or add formants to a sound. Formants are prominent peaks in the frequency spectrum that give sounds part of their timbre. They are essential in speech for discerning different vowel sounds."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer/PVOCFormantsContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Formants/MarginContainer/ScrollContainer/PVOCFormantsContainer" unique_id=1065964201]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Time" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Time" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=2019517724]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Time"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Time" unique_id=1857195040]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer" unique_id=700387929]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCTimeContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer"]
+[node name="PVOCTimeContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer" unique_id=2086892539]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer/PVOCTimeContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer/PVOCTimeContainer" unique_id=374135479]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes operate on frequency domain analysis data to transform something about how a sound evolves over time."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer/PVOCTimeContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Time/MarginContainer/ScrollContainer/PVOCTimeContainer" unique_id=1527185055]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Spectrum" type="VBoxContainer" parent="Control/select_effect/Frequency Domain"]
+[node name="Spectrum" type="VBoxContainer" parent="Control/select_effect/Frequency Domain" unique_id=1134810531]
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Spectrum"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Spectrum" unique_id=836398353]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer" unique_id=2093695173]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="PVOCSpectrumContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer"]
+[node name="PVOCSpectrumContainer" type="VBoxContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer" unique_id=1043416330]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer/PVOCSpectrumContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer/PVOCSpectrumContainer" unique_id=136217189]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "These processes operate on frequency domain analysis data to alter the spectral content of a sound. This can include removing certain frequencies or adding additional frequencies into the sound."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer/PVOCSpectrumContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Frequency Domain/Spectrum/MarginContainer/ScrollContainer/PVOCSpectrumContainer" unique_id=1260322025]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Utilities" type="TabContainer" parent="Control/select_effect"]
+[node name="Utilities" type="TabContainer" parent="Control/select_effect" unique_id=1418808367]
 visible = false
 layout_mode = 2
 current_tab = 0
 metadata/_tab_index = 2
 
-[node name="SoundThread" type="VBoxContainer" parent="Control/select_effect/Utilities"]
+[node name="SoundThread" type="VBoxContainer" parent="Control/select_effect/Utilities" unique_id=103167002]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Utilities/SoundThread"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Utilities/SoundThread" unique_id=1551263776]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer" unique_id=329851215]
 custom_minimum_size = Vector2(660, 425)
 layout_mode = 2
 size_flags_horizontal = 0
 horizontal_scroll_mode = 0
 
-[node name="UtilityContainer" type="VBoxContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer"]
+[node name="UtilityContainer" type="VBoxContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer" unique_id=1553206511]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer/UtilityContainer"]
+[node name="Label" type="Label" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer/UtilityContainer" unique_id=1452239773]
 custom_minimum_size = Vector2(660, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "The nodes in this section are not part of the Composers Desktop Project. They are small utilities that have been added to SoundThread to help make using CDP slightly easier."
 autowrap_mode = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer/UtilityContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Utilities/SoundThread/MarginContainer/ScrollContainer/UtilityContainer" unique_id=300872607]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="Favourites" type="TabContainer" parent="Control/select_effect"]
+[node name="Favourites" type="TabContainer" parent="Control/select_effect" unique_id=1658025357]
 visible = false
 layout_mode = 2
 current_tab = 0
 metadata/_tab_index = 3
 
-[node name="Browse Favourites" type="VBoxContainer" parent="Control/select_effect/Favourites"]
+[node name="Browse Favourites" type="VBoxContainer" parent="Control/select_effect/Favourites" unique_id=935827683]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Favourites/Browse Favourites"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Favourites/Browse Favourites" unique_id=344475552]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer" unique_id=326831148]
 custom_minimum_size = Vector2(660, 420)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer/VBoxContainer" unique_id=1355417572]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ItemContainer" type="VBoxContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ItemContainer" type="VBoxContainer" parent="Control/select_effect/Favourites/Browse Favourites/MarginContainer/VBoxContainer/ScrollContainer" unique_id=856589562]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Search" type="TabContainer" parent="Control/select_effect"]
+[node name="Search" type="TabContainer" parent="Control/select_effect" unique_id=170811431]
 visible = false
 layout_mode = 2
 current_tab = 0
 metadata/_tab_index = 4
 
-[node name="Search for a process in SoundThread" type="VBoxContainer" parent="Control/select_effect/Search"]
+[node name="Search for a process in SoundThread" type="VBoxContainer" parent="Control/select_effect/Search" unique_id=944487882]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Search/Search for a process in SoundThread"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/select_effect/Search/Search for a process in SoundThread" unique_id=868014580]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer" unique_id=2123078390]
 custom_minimum_size = Vector2(660, 420)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="SearchBar" type="LineEdit" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer"]
+[node name="SearchBar" type="LineEdit" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer" unique_id=1440339255]
 layout_mode = 2
 placeholder_text = "Type to search"
 
-[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer" unique_id=457313485]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer" unique_id=418859936]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ItemContainer" type="VBoxContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ItemContainer" type="VBoxContainer" parent="Control/select_effect/Search/Search for a process in SoundThread/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1976289156]
 layout_mode = 2
 size_flags_horizontal = 3
 

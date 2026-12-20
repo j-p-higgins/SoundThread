@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cho3fvni7kadi"]
+[gd_scene format=3 uid="uid://cho3fvni7kadi"]
 
 [ext_resource type="Script" uid="uid://ddy27yplob87l" path="res://scenes/Nodes/addremoveinlets.gd" id="1_1pgec"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=682555173]
 custom_minimum_size = Vector2(270, 57)
 layout_mode = 3
 anchors_preset = 15
@@ -14,26 +14,26 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1pgec")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2088183897]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="VBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1004058723]
 layout_mode = 2
 text = "Add/Remove Inlets"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=19038749]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 
-[node name="AddInletButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+[node name="AddInletButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1443252939]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Add new inlet to node"
 text = "+"
 
-[node name="RemoveInletButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+[node name="RemoveInletButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1089608350]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Remove last inlet from node"
