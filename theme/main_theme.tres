@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=173 format=3 uid="uid://cefwkdcoxihro"]
+[gd_resource type="Theme" format=3 uid="uid://cefwkdcoxihro"]
 
 [ext_resource type="FontFile" uid="uid://cc7mj053bhfvh" path="res://theme/WorkSans-Regular.otf" id="1_4xa5k"]
 [ext_resource type="Texture2D" uid="uid://b4o8vm5o4uptk" path="res://theme/images/toggle_checked.png" id="1_cibxr"]

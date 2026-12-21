@@ -1,42 +1,43 @@
-[gd_scene load_steps=4 format=3 uid="uid://dya5kxx132fgp"]
+[gd_scene format=3 uid="uid://dya5kxx132fgp"]
 
 [ext_resource type="Script" uid="uid://bco7hof3wqck4" path="res://scenes/Nodes/valueslider.gd" id="1_4kxw6"]
 [ext_resource type="Script" uid="uid://bkmsdkfsi3x4g" path="res://scenes/Nodes/slider_automation_preview.gd" id="2_3tsok"]
 [ext_resource type="Script" uid="uid://bkcl0or3fol8s" path="res://scenes/Nodes/param_value_slider.gd" id="2_yydwv"]
 
-[node name="VBoxContainer" type="VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" unique_id=1835299770]
 custom_minimum_size = Vector2(270, 0)
 offset_right = 270.0
 offset_bottom = 57.0
 script = ExtResource("1_4kxw6")
 
-[node name="SliderLabel" type="Label" parent="."]
+[node name="SliderLabel" type="Label" parent="." unique_id=1924907885]
 layout_mode = 2
 text = "Value Name"
 
-[node name="HSplitContainer" type="HSplitContainer" parent="."]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=732848811]
 layout_mode = 2
-split_offset = 230
+split_offsets = PackedInt32Array(230)
 dragging_enabled = false
+split_offset = 230
 
-[node name="HSlider" type="HSlider" parent="HSplitContainer"]
+[node name="HSlider" type="HSlider" parent="HSplitContainer" unique_id=1446471663]
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 size_flags_vertical = 1
 value = 10.0
 script = ExtResource("2_yydwv")
 
-[node name="PopupMenu" type="PopupMenu" parent="HSplitContainer/HSlider"]
+[node name="PopupMenu" type="PopupMenu" parent="HSplitContainer/HSlider" unique_id=1934427273]
 size = Vector2i(200, 100)
 item_count = 1
 item_0/text = "Add Automation Settings"
 item_0/id = 0
 
-[node name="AutomationPreview" type="PopupPanel" parent="HSplitContainer/HSlider"]
+[node name="AutomationPreview" type="PopupPanel" parent="HSplitContainer/HSlider" unique_id=148287796]
 size = Vector2i(250, 150)
 mouse_passthrough = true
 
-[node name="AutomationPreviewGenerator" type="Control" parent="HSplitContainer/HSlider/AutomationPreview"]
+[node name="AutomationPreviewGenerator" type="Control" parent="HSplitContainer/HSlider/AutomationPreview" unique_id=1545349284]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 4.0
@@ -46,7 +47,7 @@ offset_bottom = 146.0
 mouse_filter = 1
 script = ExtResource("2_3tsok")
 
-[node name="LineEdit" type="LineEdit" parent="HSplitContainer"]
+[node name="LineEdit" type="LineEdit" parent="HSplitContainer" unique_id=1662259098]
 layout_mode = 2
 text = "0.0"
 alignment = 2
@@ -54,7 +55,7 @@ max_length = 5
 flat = true
 select_all_on_focus = true
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=917887273]
 layout_mode = 2
 theme_override_constants/margin_bottom = 3
 

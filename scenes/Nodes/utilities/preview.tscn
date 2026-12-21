@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bpl41kynk1eax"]
+[gd_scene format=3 uid="uid://bpl41kynk1eax"]
 
 [ext_resource type="Script" uid="uid://cdbx1dt3ohqte" path="res://scenes/Nodes/node_logic.gd" id="1_v172w"]
 [ext_resource type="PackedScene" uid="uid://csapiqka522fh" path="res://scenes/Nodes/audioplayer.tscn" id="2_8s0kc"]
 
-[node name="preview" type="GraphNode"]
+[node name="preview" type="GraphNode" unique_id=2041673022]
 offset_left = 26.0
 offset_top = 283.0
 offset_right = 454.0
@@ -32,10 +32,10 @@ script = ExtResource("1_v172w")
 metadata/command = "preview"
 metadata/input = false
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=61497274]
 layout_mode = 2
 
-[node name="AudioPlayer" parent="." groups=["inputnode"] instance=ExtResource("2_8s0kc")]
+[node name="AudioPlayer" parent="." unique_id=51472223 groups=["inputnode"] instance=ExtResource("2_8s0kc")]
 layout_mode = 2
 size_flags_horizontal = 4
 metadata/inputfunction = "audioplayer"

@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dyfxgme5wwxp1"]
+[gd_scene format=3 uid="uid://dyfxgme5wwxp1"]
 
 [ext_resource type="Script" uid="uid://cuk68115uw1ge" path="res://scenes/Nodes/convert_time.gd" id="1_44i0u"]
 
-[node name="convert_time" type="GraphNode"]
+[node name="convert_time" type="GraphNode" unique_id=1402259763]
 offset_left = 1982.0
 offset_top = 34.0
 offset_right = 2365.0
@@ -23,147 +23,147 @@ metadata/command = "convert_time"
 metadata/utility = true
 metadata/input = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1032206541]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=829637804]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=2099821396]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Milliseconds"
 
-[node name="MsEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer"]
+[node name="MsEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=390114926]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time in ms"
 
-[node name="MarginContainer5" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer5" type="MarginContainer" parent="VBoxContainer" unique_id=2139512957]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1854506019]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=416287421]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Seconds"
 
-[node name="SEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer2"]
+[node name="SEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer2" unique_id=1324069396]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time in seconds"
 
-[node name="MarginContainer4" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="VBoxContainer" unique_id=349973627]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer" unique_id=249731332]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer7"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer7" unique_id=269470401]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "1/4 Notes"
 
-[node name="CrotchetEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer7"]
+[node name="CrotchetEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer7" unique_id=10647072]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time as a number of 1/4 notes at the given BPM"
 
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer7"]
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer7" unique_id=95637360]
 layout_mode = 2
 text = "at"
 
-[node name="BPMEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer7"]
+[node name="BPMEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer7" unique_id=1193337745]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The BPM to calculate 1/4 notes at"
 
-[node name="MarginContainer6" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer6" type="MarginContainer" parent="VBoxContainer" unique_id=821900209]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=223365879]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3" unique_id=1929175467]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Hertz"
 
-[node name="HzEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer3"]
+[node name="HzEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer3" unique_id=877662296]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time in Hz"
 
-[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=914976455]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer" unique_id=1047630776]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer4"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer4" unique_id=429491842]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "MIDI Note"
 
-[node name="MIDIEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer4"]
+[node name="MIDIEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer4" unique_id=1359336209]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time as a MIDI note number"
 
-[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1719432192]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer" unique_id=1765749529]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer5"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer5" unique_id=143771131]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Samples"
 
-[node name="SampleNoEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer5"]
+[node name="SampleNoEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer5" unique_id=847576976]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time as a number of samples at the given sample rate"
 
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer5"]
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer5" unique_id=279189108]
 layout_mode = 2
 text = "at"
 
-[node name="SampleRateEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer5"]
+[node name="SampleRateEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer5" unique_id=479047680]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The sample rate to calculate samples at"
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1359655847]
 layout_mode = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer" unique_id=646221961]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer6"]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer6" unique_id=369890020]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "% of Time (s)"
 
-[node name="PercentEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer6"]
+[node name="PercentEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer6" unique_id=238190166]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time as a percentage of the given time in seconds"
 
-[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer6"]
+[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer6" unique_id=149668191]
 layout_mode = 2
 text = "of"
 
-[node name="LengthEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer6"]
+[node name="LengthEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer6" unique_id=1504924399]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The length of time in seconds to a percentage of"

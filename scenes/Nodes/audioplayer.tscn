@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://csapiqka522fh"]
+[gd_scene format=3 uid="uid://csapiqka522fh"]
 
 [ext_resource type="Script" uid="uid://clmtlg8via3qn" path="res://scenes/Nodes/audioplayer.gd" id="1_yprak"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=1244113569]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 3
 anchors_preset = 15
@@ -15,12 +15,12 @@ grow_vertical = 2
 script = ExtResource("1_yprak")
 metadata/loadenable = false
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1723020214]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 120.0
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2074517155]
 visible = false
 layout_mode = 0
 offset_left = 8.0
@@ -29,18 +29,18 @@ offset_right = 232.0
 offset_bottom = 28.0
 text = "Drop files here or load below"
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1711104340]
 title = "Select input file"
 use_native_dialog = true
 
-[node name="LoadButton" type="Button" parent="."]
+[node name="LoadButton" type="Button" parent="." unique_id=101617694]
 layout_mode = 0
 offset_top = 128.0
 offset_right = 128.0
 offset_bottom = 171.0
 text = "Load File"
 
-[node name="RecycleButton" type="Button" parent="." groups=["outputnode"]]
+[node name="RecycleButton" type="Button" parent="." unique_id=1661567800 groups=["outputnode"]]
 layout_mode = 0
 offset_left = 272.0
 offset_top = 128.0
@@ -50,7 +50,7 @@ tooltip_text = "Copies your output file back to your input for further processin
 text = "Reuse Output"
 metadata/outputfunction = "recycle"
 
-[node name="PlayButton" type="Button" parent="."]
+[node name="PlayButton" type="Button" parent="." unique_id=76605633]
 layout_mode = 0
 offset_left = 136.0
 offset_top = 128.0
@@ -58,9 +58,9 @@ offset_right = 264.0
 offset_bottom = 171.0
 text = "Play"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=820056008]
 
-[node name="WavError" type="Window" parent="."]
+[node name="WavError" type="Window" parent="." unique_id=1864376824]
 title = "Wrong File Type"
 initial_position = 2
 size = Vector2i(350, 100)
@@ -71,7 +71,7 @@ unresizable = true
 borderless = true
 popup_window = true
 
-[node name="Label" type="Label" parent="WavError"]
+[node name="Label" type="Label" parent="WavError" unique_id=621329356]
 offset_right = 349.0
 offset_bottom = 58.0
 text = "Wrong file type
@@ -80,39 +80,39 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CloseButton" type="Button" parent="WavError"]
+[node name="CloseButton" type="Button" parent="WavError" unique_id=464244686]
 offset_left = 143.0
 offset_top = 62.0
 offset_right = 207.0
 offset_bottom = 93.0
 text = "Ok"
 
-[node name="WaveformPreview" type="TextureRect" parent="."]
+[node name="WaveformPreview" type="TextureRect" parent="." unique_id=951973326]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 96.0
 expand_mode = 2
 
-[node name="Playhead" type="Line2D" parent="."]
+[node name="Playhead" type="Line2D" parent="." unique_id=1131462243]
 points = PackedVector2Array(0, 0, 0, 96)
 width = 2.0
 default_color = Color(1, 1, 1, 0.541176)
 
-[node name="LoopRegion" type="ColorRect" parent="."]
+[node name="LoopRegion" type="ColorRect" parent="." unique_id=862133826]
 layout_mode = 0
 offset_bottom = 96.0
 focus_mode = 1
 color = Color(1, 1, 1, 0.0941176)
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=2110785991]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 96.0
 flat = true
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=743460872]
 
-[node name="StartLabel" type="Label" parent="."]
+[node name="StartLabel" type="Label" parent="." unique_id=2001165183]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 97.0
@@ -120,7 +120,7 @@ offset_right = 149.0
 offset_bottom = 116.0
 text = "00:00.00"
 
-[node name="EndLabel" type="Label" parent="."]
+[node name="EndLabel" type="Label" parent="." unique_id=181815562]
 layout_mode = 0
 offset_left = 250.0
 offset_top = 97.0

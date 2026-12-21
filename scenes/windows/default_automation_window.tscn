@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cl1n10pr77gii"]
+[gd_scene format=3 uid="uid://cl1n10pr77gii"]
 
 [ext_resource type="Script" uid="uid://cpkeju5o2ymso" path="res://scenes/windows/default_automation_window.gd" id="1_6moma"]
 [ext_resource type="Script" uid="uid://biey12ipsj6bp" path="res://scenes/windows/automation_editor.gd" id="2_7tbcr"]
@@ -11,13 +11,14 @@
 [ext_resource type="Script" uid="uid://b4o80mervxkd2" path="res://scenes/windows/load_save_automation_file.gd" id="8_r8yjv"]
 [ext_resource type="Script" uid="uid://ba4mhihm22dtr" path="res://scenes/windows/automation_window_help.gd" id="10_166by"]
 
-[node name="Window" type="Window"]
+[node name="Window" type="Window" unique_id=2111076184]
+oversampling_override = 1.0
 initial_position = 2
 size = Vector2i(810, 600)
 min_size = Vector2i(810, 600)
 script = ExtResource("1_6moma")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2090969021]
 visible = false
 offset_left = -6.0
 offset_top = -8.0
@@ -27,7 +28,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0.0588235, 0.0588235, 0.0588235, 0.917647)
 
-[node name="TabContainer" type="TabContainer" parent="."]
+[node name="TabContainer" type="TabContainer" parent="." unique_id=153584948]
 custom_minimum_size = Vector2(700, 501)
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,23 +43,23 @@ focus_mode = 1
 current_tab = 0
 tab_focus_mode = 1
 
-[node name="Visual Editor" type="VBoxContainer" parent="TabContainer"]
+[node name="Visual Editor" type="VBoxContainer" parent="TabContainer" unique_id=1195457087]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor" unique_id=639793386]
 layout_mode = 2
 theme_override_constants/margin_top = 1
 
-[node name="EditorData" type="HBoxContainer" parent="TabContainer/Visual Editor"]
+[node name="EditorData" type="HBoxContainer" parent="TabContainer/Visual Editor" unique_id=1814919607]
 layout_mode = 2
 alignment = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData" unique_id=1082011858]
 layout_mode = 2
 theme_override_constants/margin_left = 1
 
-[node name="PencilButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="PencilButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=950687028]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Draw when holding alt"
@@ -69,7 +70,7 @@ icon = ExtResource("4_ewkop")
 icon_alignment = 1
 expand_icon = true
 
-[node name="EraseButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="EraseButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=547526795]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Erase when holding alt"
@@ -79,7 +80,7 @@ icon = ExtResource("5_lv33r")
 icon_alignment = 1
 expand_icon = true
 
-[node name="ExpandVButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="ExpandVButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=1391759829]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Stretch vertically when holding alt"
@@ -87,7 +88,7 @@ toggle_mode = true
 button_group = ExtResource("3_y26o1")
 text = "↕"
 
-[node name="ExpandHButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="ExpandHButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=1295143961]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Stretch horizontally when holding alt"
@@ -95,7 +96,7 @@ toggle_mode = true
 button_group = ExtResource("3_y26o1")
 text = "↔"
 
-[node name="SkewButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="SkewButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=1793315509]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Tilt when holding alt"
@@ -103,7 +104,7 @@ toggle_mode = true
 button_group = ExtResource("3_y26o1")
 text = "↗"
 
-[node name="CurveButton" type="Button" parent="TabContainer/Visual Editor/EditorData"]
+[node name="CurveButton" type="Button" parent="TabContainer/Visual Editor/EditorData" unique_id=1426371426]
 custom_minimum_size = Vector2(31, 0)
 layout_mode = 2
 tooltip_text = "Draw curve when holding alt  (click button to cycle between curve shapes)"
@@ -113,52 +114,52 @@ icon = ExtResource("6_ip41q")
 icon_alignment = 1
 expand_icon = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData" unique_id=1383353096]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="XLabel" type="Label" parent="TabContainer/Visual Editor/EditorData"]
+[node name="XLabel" type="Label" parent="TabContainer/Visual Editor/EditorData" unique_id=60006057]
 layout_mode = 2
 text = "X:"
 
-[node name="XEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData"]
+[node name="XEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData" unique_id=1751392583]
 layout_mode = 2
 
-[node name="YLabel" type="Label" parent="TabContainer/Visual Editor/EditorData"]
+[node name="YLabel" type="Label" parent="TabContainer/Visual Editor/EditorData" unique_id=87164797]
 layout_mode = 2
 text = "Y:"
 
-[node name="YEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData"]
+[node name="YEdit" type="LineEdit" parent="TabContainer/Visual Editor/EditorData" unique_id=1367612386]
 layout_mode = 2
 
-[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData"]
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/Visual Editor/EditorData" unique_id=312074007]
 layout_mode = 2
 theme_override_constants/margin_left = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="TabContainer/Visual Editor"]
+[node name="PanelContainer" type="PanelContainer" parent="TabContainer/Visual Editor" unique_id=1039308758]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="AutomationEditor" type="Control" parent="TabContainer/Visual Editor/PanelContainer"]
+[node name="AutomationEditor" type="Control" parent="TabContainer/Visual Editor/PanelContainer" unique_id=154018246]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 script = ExtResource("2_7tbcr")
 
-[node name="AutomationScrollBar" type="HScrollBar" parent="TabContainer/Visual Editor"]
+[node name="AutomationScrollBar" type="HScrollBar" parent="TabContainer/Visual Editor" unique_id=102818878]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 page = 100.0
 
-[node name="Label" type="Label" parent="TabContainer/Visual Editor"]
+[node name="Label" type="Label" parent="TabContainer/Visual Editor" unique_id=1383849403]
 visible = false
 layout_mode = 2
 
-[node name="TempPadding" type="MarginContainer" parent="TabContainer/Visual Editor"]
+[node name="TempPadding" type="MarginContainer" parent="TabContainer/Visual Editor" unique_id=839900918]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 63
 
-[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor"]
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Visual Editor" unique_id=538848201]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/margin_left = 4
@@ -166,18 +167,18 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 6
 
-[node name="AutomationGenerator" type="VBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2"]
+[node name="AutomationGenerator" type="VBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2" unique_id=383637566]
 layout_mode = 2
 script = ExtResource("7_upuws")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=1233154160]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer"]
+[node name="Label2" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer" unique_id=353966512]
 layout_mode = 2
 text = "Automation Generator: "
 
-[node name="GeneratorType" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer"]
+[node name="GeneratorType" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/HBoxContainer" unique_id=463017789]
 layout_mode = 2
 selected = 0
 item_count = 10
@@ -202,46 +203,46 @@ popup/item_8/id = 8
 popup/item_9/text = "Function"
 popup/item_9/id = 9
 
-[node name="GeneratorCustomUI" type="GridContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="GeneratorCustomUI" type="GridContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=670232069]
 layout_mode = 2
 columns = 4
 
-[node name="LoadSoundFileContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="LoadSoundFileContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=837216787]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer" unique_id=1750548757]
 layout_mode = 2
 text = "Sound File:"
 
-[node name="SoundFileSelector" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer"]
+[node name="SoundFileSelector" type="OptionButton" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/LoadSoundFileContainer" unique_id=729854536]
 layout_mode = 2
 size_flags_horizontal = 3
 allow_reselect = true
 
-[node name="FunctionContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="FunctionContainer" type="HBoxContainer" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=89653411]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer"]
+[node name="Label" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer" unique_id=1201970472]
 layout_mode = 2
 text = "y ="
 
-[node name="FunctionEditor" type="LineEdit" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer"]
+[node name="FunctionEditor" type="LineEdit" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator/FunctionContainer" unique_id=201189847]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "x"
 
-[node name="FunctionErrorLabel" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="FunctionErrorLabel" type="Label" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=315959657]
 visible = false
 layout_mode = 2
 text = "Error: Could not parse given function"
 
-[node name="GenerateAutomation" type="Button" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="GenerateAutomation" type="Button" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=959245661]
 layout_mode = 2
 text = "Generate"
 
-[node name="LoadSoundFile" type="FileDialog" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator"]
+[node name="LoadSoundFile" type="FileDialog" parent="TabContainer/Visual Editor/MarginContainer2/AutomationGenerator" unique_id=474986382]
 title = "Open a File"
 ok_button_text = "Open"
 file_mode = 0
@@ -249,27 +250,27 @@ access = 2
 filters = PackedStringArray("*.wav")
 use_native_dialog = true
 
-[node name="Text Editor" type="VBoxContainer" parent="TabContainer"]
+[node name="Text Editor" type="VBoxContainer" parent="TabContainer" unique_id=1775317]
 visible = false
 layout_mode = 2
 script = ExtResource("7_7tc6s")
 metadata/_tab_index = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Text Editor"]
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Text Editor" unique_id=1257089429]
 custom_minimum_size = Vector2(786, 564)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Text Editor/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Text Editor/ScrollContainer" unique_id=882201653]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 10
 
-[node name="TextEditorGridContainer" type="GridContainer" parent="TabContainer/Text Editor/ScrollContainer/MarginContainer"]
+[node name="TextEditorGridContainer" type="GridContainer" parent="TabContainer/Text Editor/ScrollContainer/MarginContainer" unique_id=251976223]
 layout_mode = 2
 columns = 4
 
-[node name="File" type="MarginContainer" parent="TabContainer"]
+[node name="File" type="MarginContainer" parent="TabContainer" unique_id=572688737]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 12
@@ -278,20 +279,20 @@ theme_override_constants/margin_right = 12
 script = ExtResource("8_r8yjv")
 metadata/_tab_index = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="TabContainer/File"]
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/File" unique_id=490965121]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/File/CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/File/CenterContainer" unique_id=1634834529]
 custom_minimum_size = Vector2(786, 564)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1175177489]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Import"
 
-[node name="SetScale" type="OptionButton" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="SetScale" type="OptionButton" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=886960919]
 layout_mode = 2
 size_flags_horizontal = 3
 selected = 0
@@ -301,50 +302,50 @@ popup/item_0/id = 0
 popup/item_1/text = "Clip Values"
 popup/item_1/id = 1
 
-[node name="ImportSliderContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="ImportSliderContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=780181525]
 layout_mode = 2
 columns = 4
 
-[node name="ImportOptionsContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="ImportOptionsContainer" type="GridContainer" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=2005979378]
 layout_mode = 2
 theme_override_constants/h_separation = 14
 columns = 2
 
-[node name="ErrorLabel" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="ErrorLabel" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1864892367]
 visible = false
 layout_mode = 2
 text = "Error: No automation data found in file"
 
-[node name="MIDITrackSelect" type="ItemList" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="MIDITrackSelect" type="ItemList" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1211786563]
 visible = false
 layout_mode = 2
 auto_height = true
 
-[node name="LoadButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="LoadButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1241545730]
 layout_mode = 2
 text = "Import Automation File"
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1160112567]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 
-[node name="Label2" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="Label2" type="Label" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=1031253056]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Export"
 
-[node name="SaveButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer"]
+[node name="SaveButton" type="Button" parent="TabContainer/File/CenterContainer/VBoxContainer" unique_id=318527910]
 layout_mode = 2
 text = "Export Automation File"
 
-[node name="SaveDialog" type="FileDialog" parent="TabContainer/File"]
+[node name="SaveDialog" type="FileDialog" parent="TabContainer/File" unique_id=2057232030]
 title = "Export Automation File"
 initial_position = 4
 access = 2
 filters = PackedStringArray("*.brk", "*.txt")
 use_native_dialog = true
 
-[node name="LoadDialog" type="FileDialog" parent="TabContainer/File"]
+[node name="LoadDialog" type="FileDialog" parent="TabContainer/File" unique_id=712731298]
 auto_translate_mode = 1
 title = "Open a File"
 initial_position = 4
@@ -354,7 +355,7 @@ access = 2
 filters = PackedStringArray("*.brk", "*.txt")
 use_native_dialog = true
 
-[node name="?" type="MarginContainer" parent="TabContainer"]
+[node name="?" type="MarginContainer" parent="TabContainer" unique_id=2010818837]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 12
@@ -364,100 +365,100 @@ theme_override_constants/margin_bottom = 10
 script = ExtResource("10_166by")
 metadata/_tab_index = 3
 
-[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/?"]
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/?" unique_id=2080424811]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/?/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/?/ScrollContainer" unique_id=1446837724]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ParmTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="ParmTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=70737303]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Node and parameter name here"
 
-[node name="ParamHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="ParamHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=441535289]
 layout_mode = 2
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Param help here"
 fit_content = true
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1045612049]
 layout_mode = 2
 theme_override_constants/margin_top = 10
 
-[node name="HelpTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="HelpTitle" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=146096480]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Automation Window"
 
-[node name="AutomationHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="AutomationHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1641821891]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Help Text goes in here"
 fit_content = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1914427869]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 
-[node name="HelpTitle2" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="HelpTitle2" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=663068661]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Visual Editor"
 
-[node name="VisualEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="VisualEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1709613120]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Help Text goes in here"
 fit_content = true
 
-[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1690566652]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 
-[node name="HelpTitle3" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="HelpTitle3" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1886558569]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Text Editor"
 
-[node name="TextEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="TextEditorHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=1936118080]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Help Text goes in here"
 fit_content = true
 
-[node name="MarginContainer4" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=2097544258]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 
-[node name="HelpTitle4" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="HelpTitle4" type="Label" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=607684178]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "File"
 
-[node name="FileHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer"]
+[node name="FileHelp" type="RichTextLabel" parent="TabContainer/?/ScrollContainer/VBoxContainer" unique_id=5562693]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/table_odd_row_bg = Color(0.101961, 0.101961, 0.101961, 0.262745)
-theme_override_constants/table_v_separation = 8
 theme_override_constants/table_h_separation = 10
+theme_override_constants/table_v_separation = 8
 bbcode_enabled = true
 text = "Help Text goes in here"
 fit_content = true

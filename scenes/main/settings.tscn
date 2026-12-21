@@ -1,10 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://c1a6elrpk4eks"]
+[gd_scene format=3 uid="uid://c1a6elrpk4eks"]
 
 [ext_resource type="Script" uid="uid://co12pspac25gq" path="res://scenes/main/scripts/settings.gd" id="1_uey6c"]
 [ext_resource type="Script" uid="uid://c503vew41pw80" path="res://scenes/main/scripts/color_rect_theme_invert.gd" id="2_bym2s"]
 
-[node name="Settings" type="Window"]
+[node name="Settings" type="Window" unique_id=1672695853]
 auto_translate_mode = 1
+oversampling_override = 1.0
 title = "SoundThread Settings"
 initial_position = 2
 size = Vector2i(950, 410)
@@ -13,74 +14,74 @@ unresizable = true
 always_on_top = true
 script = ExtResource("1_uey6c")
 
-[node name="ColorRect" type="ColorRect" parent="." groups=["invertable_background"]]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1189782226 groups=["invertable_background"]]
 offset_right = 955.0
 offset_bottom = 643.0
 color = Color(0.101961, 0.101961, 0.101961, 0.6)
 script = ExtResource("2_bym2s")
 
-[node name="MainContainer" type="VBoxContainer" parent="."]
+[node name="MainContainer" type="VBoxContainer" parent="." unique_id=538615081]
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 946.0
 offset_bottom = 385.0
 
-[node name="WindowTitle" type="Label" parent="MainContainer"]
+[node name="WindowTitle" type="Label" parent="MainContainer" unique_id=1230624104]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "SoundThread Settings"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer" unique_id=2112560647]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/HBoxContainer" unique_id=2079927933]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=228854618]
 layout_mode = 2
 theme_override_constants/margin_bottom = 3
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=2131692211]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Composers Desktop Project Location"
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=30804407]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer7"]
+[node name="Label3" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer7" unique_id=621004701]
 layout_mode = 2
 text = "Current location: "
 
-[node name="cdprogsLocationLabel" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer7"]
+[node name="cdprogsLocationLabel" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer7" unique_id=1184106804]
 layout_mode = 2
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 
-[node name="ChangeCDP" type="Button" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="ChangeCDP" type="Button" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=642469537]
 layout_mode = 2
 text = "Change location for cdprogs folder"
 
-[node name="MarginContainer" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=1648307762]
 layout_mode = 2
 theme_override_constants/margin_bottom = 7
 
-[node name="Theme" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="Theme" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=2110041868]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Appearance"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=1830585503]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer5"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer5" unique_id=598405382]
 custom_minimum_size = Vector2(183, 100)
 layout_mode = 2
 text = "Theme: "
 
-[node name="ThemeList" type="ItemList" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer5"]
+[node name="ThemeList" type="ItemList" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer5" unique_id=1895655895]
 layout_mode = 2
 size_flags_horizontal = 3
 auto_height = true
@@ -90,144 +91,144 @@ item_1/text = "Dark"
 item_2/text = "Light"
 item_3/text = "Custom"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=1098107466]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=422596030]
 layout_mode = 2
 text = "Custom theme colour: "
 
-[node name="CustomColourPicker" type="ColorPickerButton" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="CustomColourPicker" type="ColorPickerButton" parent="MainContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=300148629]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_horizontal = 3
 color = Color(0.184314, 0.309804, 0.305882, 1)
 edit_alpha = false
 
-[node name="invert_ui_container" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="invert_ui_container" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=172346348]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/invert_ui_container"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/invert_ui_container" unique_id=2013628582]
 layout_mode = 2
 text = "Invert UI colours:"
 
-[node name="InvertUI" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer/invert_ui_container"]
+[node name="InvertUI" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer/invert_ui_container" unique_id=2076092807]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="high_contrast_cables_container" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="high_contrast_cables_container" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=441143048]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/high_contrast_cables_container"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/high_contrast_cables_container" unique_id=726107845]
 layout_mode = 2
 text = "High Contrast Selected Cables:"
 
-[node name="HighContrastCablesToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer/high_contrast_cables_container"]
+[node name="HighContrastCablesToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer/high_contrast_cables_container" unique_id=389381729]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ui_scale_container2" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer"]
+[node name="ui_scale_container2" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer" unique_id=1216037899]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/ui_scale_container2"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer/ui_scale_container2" unique_id=1296569638]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "UI Scale:"
 
-[node name="UIScaleOffsetSpinbox" type="SpinBox" parent="MainContainer/HBoxContainer/VBoxContainer/ui_scale_container2"]
+[node name="UIScaleOffsetSpinbox" type="SpinBox" parent="MainContainer/HBoxContainer/VBoxContainer/ui_scale_container2" unique_id=1791479929]
 layout_mode = 2
 min_value = 0.1
 max_value = 5.0
 step = 0.1
 value = 1.0
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MainContainer/HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainContainer/HBoxContainer" unique_id=1383811467]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="MarginContainer2" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=316526698]
 layout_mode = 2
 theme_override_constants/margin_bottom = 3
 
-[node name="Controls" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="Controls" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=872041878]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Controls"
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer8" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=1589684803]
 layout_mode = 2
 tooltip_text = "Default: Scroll Zooms, Ctrl/Cmd + Scroll Moves"
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer8"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer8" unique_id=485067606]
 layout_mode = 2
 text = "Swap Zoom and Move:"
 
-[node name="SwapZoomAndMoveToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer8"]
+[node name="SwapZoomAndMoveToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer8" unique_id=514082523]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer9" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer9" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=30601486]
 layout_mode = 2
 tooltip_text = "Default: right-click opens search menu. Note: Search menu still used for replace and connect"
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer9"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer9" unique_id=85424700]
 layout_mode = 2
 text = "Right-click opens Explore Menu:"
 
-[node name="RightClickOpensExploreToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer9"]
+[node name="RightClickOpensExploreToggle" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer9" unique_id=1726116595]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer3" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="MarginContainer3" type="MarginContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=1948281818]
 layout_mode = 2
 theme_override_constants/margin_bottom = 17
 
-[node name="Windows" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="Windows" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=1292351668]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Popups and Dialogs"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=1521561558]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=292603637]
 layout_mode = 2
 text = "Disable frequency domain multiple input warning:"
 
-[node name="PvocWarning" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="PvocWarning" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1274517736]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer6" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=159762699]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer6"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer6" unique_id=2061057171]
 layout_mode = 2
 text = "Show console instead of progress bar:"
 
-[node name="ProgressBar" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer6"]
+[node name="ProgressBar" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer6" unique_id=1240390790]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=1761966940]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer3"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1009354125]
 layout_mode = 2
 text = "Auto close console when thread is complete: "
 
-[node name="AutoCloseConsole" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer3"]
+[node name="AutoCloseConsole" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=1888293708]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="MainContainer/HBoxContainer/VBoxContainer2" unique_id=239679520]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer4"]
+[node name="Label" type="Label" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=821120420]
 layout_mode = 2
 text = "Console always on top: "
 
-[node name="ConsoleAlwaysOnTop" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer4"]
+[node name="ConsoleAlwaysOnTop" type="CheckButton" parent="MainContainer/HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=878774722]
 layout_mode = 2
 size_flags_horizontal = 3
 

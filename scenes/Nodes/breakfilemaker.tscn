@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bbdiosx6cdim0"]
+[gd_scene format=3 uid="uid://bbdiosx6cdim0"]
 
 [ext_resource type="Script" uid="uid://duykdpsfmfw38" path="res://scenes/Nodes/breakfilemaker.gd" id="1_wgmi6"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=1738077826]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

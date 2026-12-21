@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsyqoblcrf33j"]
+[gd_scene format=3 uid="uid://bsyqoblcrf33j"]
 
 [ext_resource type="Script" uid="uid://cn856n7rmy8pp" path="res://dev_tools/json_editor/json_editor.gd" id="1_gr6lf"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=200328048]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gr6lf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=410804920]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,220 +24,220 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1730919750]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=162770457]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "json editor"
 
-[node name="search" type="VBoxContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="search" type="VBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1670328289]
 custom_minimum_size = Vector2(0, 650)
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/search"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/search" unique_id=1295268537]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer" unique_id=890146073]
 custom_minimum_size = Vector2(620, 640)
 layout_mode = 2
 
-[node name="SearchBar" type="LineEdit" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer"]
+[node name="SearchBar" type="LineEdit" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer" unique_id=358835842]
 layout_mode = 2
 placeholder_text = "Type to search"
 
-[node name="MarginContainer4" type="MarginContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer" unique_id=1211893929]
 layout_mode = 2
 theme_override_constants/margin_bottom = 5
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer" unique_id=279544339]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ItemContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ItemContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/search/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1563748794]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NewProcess" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="NewProcess" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=480374822]
 layout_mode = 2
 text = "New Process
 "
 
-[node name="SaveChanges" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="SaveChanges" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=529576044]
 layout_mode = 2
 text = "Save Changes"
 
-[node name="SaveNew" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="SaveNew" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1708888644]
 layout_mode = 2
 text = "Save New"
 
-[node name="DeleteProcess" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="DeleteProcess" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1205786331]
 layout_mode = 2
 text = "Delete Process"
 
-[node name="SortJSON" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="SortJSON" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=981882822]
 layout_mode = 2
 text = "Sort JSON"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1353919687]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer2" unique_id=654587427]
 layout_mode = 2
 theme_override_constants/margin_bottom = 40
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=2107566529]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1438886287]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Key (process command):"
 
-[node name="key" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
+[node name="key" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1397274643]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1334091526]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=35552227]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Category:"
 
-[node name="category" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="category" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=437795741]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=744528436]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer3"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=291760872]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Subcategory:"
 
-[node name="subcategory" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer3"]
+[node name="subcategory" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=949595856]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1537570245]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer4"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=1819323422]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Title:"
 
-[node name="title" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer4"]
+[node name="title" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=1011717172]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=174310261]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer5"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer5" unique_id=1337675246]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Short description:"
 
-[node name="shortdescription" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer5"]
+[node name="shortdescription" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer5" unique_id=602938431]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer7" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=450800808]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer7"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer7" unique_id=1205362971]
 custom_minimum_size = Vector2(250, 200)
 layout_mode = 2
 text = "Long description:"
 
-[node name="longdescription" type="TextEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer7"]
+[node name="longdescription" type="TextEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer7" unique_id=1372732949]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 3
 wrap_mode = 1
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer6" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=168613327]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer6"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer6" unique_id=1843462951]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Stereo:"
 
-[node name="stereo" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer6"]
+[node name="stereo" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer6" unique_id=1973576680]
 layout_mode = 2
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer8" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=515174790]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer8"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer8" unique_id=1316226912]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Output is always stereo:"
 
-[node name="outputisstereo" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer8"]
+[node name="outputisstereo" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer8" unique_id=545667991]
 layout_mode = 2
 
-[node name="HBoxContainer9" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer9" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=2106115001]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer9"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer9" unique_id=865315468]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Input Type (array):"
 
-[node name="inputtype" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer9"]
+[node name="inputtype" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer9" unique_id=282830727]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer11" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer11" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1745510742]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer11"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer11" unique_id=661836921]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Output Type (array):"
 
-[node name="outputtype" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer11"]
+[node name="outputtype" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer11" unique_id=485396316]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer10" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer10" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=788329715]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer10"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/HBoxContainer10" unique_id=63622336]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Allow bypass:"
 
-[node name="allowbypass" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer10"]
+[node name="allowbypass" type="CheckBox" parent="HBoxContainer/VBoxContainer2/HBoxContainer10" unique_id=408774681]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer2" unique_id=82882541]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="parameter_container" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/ScrollContainer"]
+[node name="parameter_container" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/ScrollContainer" unique_id=1282869385]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2"]
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=1079976893]
 layout_mode = 2
 text = "Add a parameter"
 
