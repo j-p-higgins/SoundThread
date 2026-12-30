@@ -1128,6 +1128,7 @@ func _get_slider_values_ordered(node: Node) -> Array:
 		if child.get_child_count() > 0:
 			var nested := _get_slider_values_ordered(child)
 			results.append_array(nested)
+
 	return results
 
 
@@ -1137,11 +1138,16 @@ func make_process(node: Node, process_count: int, current_infile: Array, slider_
 	var command
 	var cleanup = []
 	
+	
 	# Determine output extension: .wav or .ana based on the node's slot type
 	var extension = ".wav" if node.get_slot_type_right(0) == 0 else ".ana"
 
 	# Construct output filename for this step
 	var output_file = "%s_%d%s" % [Global.outfile.get_basename(), process_count, extension]
+	
+	print("test of refactor")
+	var process_values = node.get_process_values(current_infile, output_file)
+	print(process_values)
 	
 	#special case for morph glide as it requires spec grab to have been run first
 	if node.get_meta("command") == "morph_glide":

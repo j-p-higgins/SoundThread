@@ -200,3 +200,18 @@ func _bypass_node() -> void:
 	else:
 		set_meta("bypassed", true)
 		self.modulate = Color(1.0, 1.0, 1.0, 0.5)
+
+func get_process_values(current_infile: Array, output_file: String) -> Array:
+	var process_values = []
+	var output_duration = 0.0
+	var has_output_duration = false
+	if self.has_meta("output_duration"):
+		has_output_duration = true
+		output_duration = self.get_meta("output_duration")
+	var slider_count = 0
+	for child in self.get_children():
+		if child.has_method("get_parameter_value"):
+			var parameter_value = child.get_parameter_value(current_infile, output_file, has_output_duration, output_duration, slider_count)
+			slider_count += 1
+			process_values.append(parameter_value)
+	return process_values
